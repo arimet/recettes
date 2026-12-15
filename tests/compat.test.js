@@ -17,7 +17,8 @@ test('no syntax older Safari lacks', () => {
 
 test('the service worker precaches every app file', () => {
   const listed = [...read('sw.js').matchAll(/'([^']+)'/g)].map(m => m[1])
-  for (const f of [...jsFiles, 'index.html', 'css/style.css', 'css/print.css', 'data/recipes.json', 'data/aisles.json', 'manifest.webmanifest']) {
+  const fonts = readdirSync(new URL('fonts/', root)).filter(f => f.endsWith('.woff2')).map(f => `fonts/${f}`)
+  for (const f of [...jsFiles, ...fonts, 'index.html', 'css/style.css', 'css/print.css', 'data/recipes.json', 'data/aisles.json', 'manifest.webmanifest']) {
     assert.ok(listed.includes(f), `${f} missing from sw.js`)
   }
 })
