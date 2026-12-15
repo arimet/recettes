@@ -74,3 +74,9 @@ export function clampPortions(n, count) {
   const step = portionStep(count)
   return Math.max(step, Math.round(n / step) * step)
 }
+
+// Portion units are stored in the plural; "1 personne", "1 gros bol".
+export function portionsLabel(n, unit) {
+  const text = n >= 2 ? unit : unit.split(' ').map(w => (w.length > 3 && w.endsWith('s') && w !== 'gros' ? w.slice(0, -1) : w)).join(' ')
+  return `${fraction(n)} ${text}`
+}

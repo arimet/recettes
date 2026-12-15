@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { scaleQty, formatQty, formatAmount, toBase, portionStep, clampPortions } from '../js/lib/quantity.js'
+import { scaleQty, formatQty, formatAmount, toBase, portionStep, clampPortions, portionsLabel } from '../js/lib/quantity.js'
 
 test('scaleQty', () => {
   assert.equal(scaleQty(0.3333, 1, 'verre'), 0.3333)
@@ -52,4 +52,12 @@ test('clampPortions', () => {
   assert.equal(clampPortions(-3, 6), 1)
   assert.equal(clampPortions(100, 500), 250)
   assert.equal(clampPortions(800, 500), 750)
+})
+
+test('portionsLabel', () => {
+  assert.equal(portionsLabel(6, 'personnes'), '6 personnes')
+  assert.equal(portionsLabel(1, 'personnes'), '1 personne')
+  assert.equal(portionsLabel(1, 'gros bols'), '1 gros bol')
+  assert.equal(portionsLabel(1, 'tartes'), '1 tarte')
+  assert.equal(portionsLabel(500, 'g de pâte'), '500 g de pâte')
 })
