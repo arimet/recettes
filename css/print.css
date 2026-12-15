@@ -2,6 +2,8 @@
 body { background: #fff; color: var(--ink); padding: 0; font-size: 11pt; line-height: 1.4; }
 .ico, .no-print, .bar, #bar, #timers, .actions, .awake, .portion .btns, .chips, .search, .ing input { display: none !important; }
 .wrap { max-width: none; padding: 0; }
+.cols { display: block !important; }
+.cols .ings { position: static !important; max-height: none !important; overflow: visible !important; }
 .hero { background: none; color: var(--ink); padding: 0; }
 .hero h1, .print-recipe h1 { color: var(--wine); font-size: 22pt; margin: 0 0 2mm; }
 .hero .cap { display: none; }

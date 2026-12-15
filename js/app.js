@@ -31,6 +31,7 @@ async function start() {
   function render() {
     cleanup?.()
     const route = parseRoute(location.hash)
+    root.className = route.view
     cleanup = (views[route.view] ?? views.home)(root, ctx, route) ?? null
     if (location.hash !== lastHash) scrollTo(0, 0)
     lastHash = location.hash

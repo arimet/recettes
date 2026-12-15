@@ -8,7 +8,7 @@
   --chip: #f1e7da;
   --rule: #ece2d5;
   --cream: #fbf1e4;
-  --muted: rgba(42, 29, 23, .62);
+  --muted: rgba(42, 29, 23, .72);
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --sans: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --col: 640px;
@@ -58,6 +58,25 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.15; }
 .bar .b2 { background: none; color: var(--bg); border: 1px solid #6b5a52; }
 .bar :focus-visible { outline-color: var(--bg); }
 
+/* Computer: wider page, larger text, ingredients beside the steps */
+@media (min-width: 900px) {
+  :root { --col: 1100px; }
+  #app.shopping, #app.print { --col: 780px; }
+  body { font-size: 19px; }
+  .hero { padding: 34px 0 28px; }
+  .hero h1 { font-size: 48px; }
+  .hero .meta, .item .m, .hint { font-size: 16px; }
+  .search input { font-size: 18px; max-width: 620px; }
+  .chips { flex-wrap: wrap; overflow: visible; padding-top: 20px; }
+  .list { columns: 2; column-gap: 56px; }
+  .item { break-inside: avoid; }
+  .item .t { font-size: 21px; }
+  .portion { max-width: 420px; }
+  .cols { display: grid; grid-template-columns: minmax(300px, 2fr) 3fr; gap: 56px; align-items: start; }
+  .cols .ings { position: sticky; top: 16px; max-height: calc(100vh - 120px); overflow: auto; }
+  .bar, #timers { max-width: 640px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
@@ -95,7 +114,7 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.15; }
 .step.cur { background: #fff; outline: 2px solid var(--wine); box-shadow: 0 2px 10px rgba(125,42,30,.15); }
 .step.past { opacity: .42; }
 .qs { color: var(--wine); }
-.timer-chip { display: inline-flex; align-items: center; vertical-align: middle; border: 0; background: var(--wine); color: #fff; border-radius: 10px; padding: 0 10px; font-weight: 700; font-size: 15px; min-height: 44px; margin: 2px 0; }
+.timer-chip { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; border: 0; background: var(--wine); color: #fff; border-radius: 10px; padding: 0 10px; font-weight: 700; font-size: 15px; min-height: 44px; margin: 2px 0; }
 .notes { margin: 0; padding-left: 20px; }
 .notes li { margin: 6px 0; }
 .source { font-size: 14px; color: var(--muted); margin: 18px 0 0; }

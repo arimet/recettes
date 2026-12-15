@@ -41,11 +41,13 @@ export function recipeBodyHtml(recipe, portions, { interactive, cooking = { chec
     const state = cooking.step == null ? '' : i === cooking.step ? ' cur' : i < cooking.step ? ' past' : ''
     return `<li class="step${state}" data-step="${i}"${i === cooking.step ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><div>${stepHtml(text, factor, interactive)}</div></li>`
   }).join('')
-  return `
+  return `<div class="cols">
     <section class="ings"><h2 class="cap sec">Ingrédients</h2>${sections}</section>
-    <section><h2 class="cap sec">Préparation</h2><ol class="steps">${steps}</ol></section>
-    ${recipe.notes?.length ? `<section><h2 class="cap sec">Notes</h2><ul class="notes">${recipe.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
-    ${recipe.source ? `<p class="source">Source : ${esc(recipe.source)}</p>` : ''}`
+    <div>
+      <section><h2 class="cap sec">Préparation</h2><ol class="steps">${steps}</ol></section>
+      ${recipe.notes?.length ? `<section><h2 class="cap sec">Notes</h2><ul class="notes">${recipe.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
+      ${recipe.source ? `<p class="source">Source : ${esc(recipe.source)}</p>` : ''}
+    </div></div>`
 }
 
 export function renderRecipe(root, ctx, route) {
