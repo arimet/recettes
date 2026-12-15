@@ -1,5 +1,6 @@
 import { formatAmount, scaleQty, portionsLabel, portionStep, clampPortions } from '../lib/quantity.js'
 import { parseStep } from '../lib/steps.js'
+import { splitTerms } from '../lib/glossary.js'
 import { formatDuration } from '../lib/time.js'
 import { CATEGORIES } from '../lib/vocabulary.js'
 import { esc } from '../lib/html.js'
@@ -12,9 +13,13 @@ function ingredientName(ing, factor) {
   return scaleQty(ing.qtyMax ?? ing.qty, factor, null) > 1 ? ing.plural : ing.name
 }
 
-function stepHtml(text, factor, interactive) {
+const termsHtml = (text, seen) => splitTerms(text, seen).map(p => p.def
+  ? `<span class="term" tabindex="0">${esc(p.text)}<span class="def">${esc(p.def)}</span></span>`
+  : esc(p.text)).join('')
+
+function stepHtml(text, factor, interactive, seen) {
   return parseStep(text).map(s => {
-    if (s.type === 'text') return esc(s.text)
+    if (s.type === 'text') return interactive ? termsHtml(s.text, seen) : esc(s.text)
     if (s.type === 'qty') return factor === 1 ? esc(s.text) : `<b class="qs">${formatAmount({ qty: s.qty, qtyMax: s.qtyMax ?? undefined, unit: s.unit }, factor)}</b>`
     return interactive
       ? `<button class="timer-chip" data-timer="${s.minutes}" data-label="${esc(s.label)}" aria-label="Lancer un minuteur : ${esc(s.label)}"><span class="ico">⏱ </span>${esc(s.label)}</button>`
@@ -37,9 +42,10 @@ export function recipeBodyHtml(recipe, portions, { interactive, cooking = { chec
         ? `<li><label><input type="checkbox" data-check="${key}"${cooking.checked.includes(key) ? ' checked' : ''}>${inner}</label></li>`
         : `<li>${inner}</li>`
     }).join('')}</ul>`).join('')
+  const seen = new Set()
   const steps = recipe.steps.map((text, i) => {
     const state = cooking.step == null ? '' : i === cooking.step ? ' cur' : i < cooking.step ? ' past' : ''
-    return `<li class="step${state}" data-step="${i}"${i === cooking.step ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><div>${stepHtml(text, factor, interactive)}</div></li>`
+    return `<li class="step${state}" data-step="${i}"${i === cooking.step ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><div>${stepHtml(text, factor, interactive, seen)}</div></li>`
   }).join('')
   return `<div class="cols">
     <section class="ings"><h2 class="cap sec">Ingrédients</h2>${sections}</section>
@@ -135,7 +141,7 @@ export function renderRecipe(root, ctx, route) {
     const timer = t.closest('[data-timer]')
     if (timer) startTimer({ minutes: Number(timer.dataset.timer), label: timer.dataset.label, recipeTitle: recipe.title })
     const step = t.closest('[data-step]')
-    if (step && !t.closest('a')) goTo(Number(step.dataset.step))
+    if (step && !t.closest('a, .term')) goTo(Number(step.dataset.step))
     if (t.closest('[data-next]')) {
       const next = cooking.step == null ? 0 : cooking.step + 1
       goTo(next)

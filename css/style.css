@@ -58,6 +58,13 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.15; }
 .bar .b2 { background: none; color: var(--bg); border: 1px solid #6b5a52; }
 .bar :focus-visible { outline-color: var(--bg); }
 
+/* Cooking words: dotted underline, definition above the step on hover or tap */
+.step { position: relative; }
+.term { text-decoration: underline dotted; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--wine); cursor: help; border-radius: 4px; }
+.term:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.term .def { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.term:hover .def, .term:focus .def { width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 5; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 12px; font-size: 15px; font-weight: 400; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+
 /* Computer: wider page, larger text, ingredients beside the steps */
 @media (min-width: 900px) {
   :root { --col: 1100px; }
