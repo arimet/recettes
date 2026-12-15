@@ -99,3 +99,13 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.15; }
 .actions button { border: 1.5px solid var(--wine); background: none; color: var(--wine); border-radius: 12px; padding: 0 14px; min-height: 44px; font-weight: 700; }
 .actions #sel[aria-pressed="true"] { background: var(--wine); color: #fff; }
 .missing { padding-top: 40px; }
+
+/* Shopping */
+.picked { list-style: none; margin: 14px 0 0; padding: 0; }
+.picked li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.picked a { flex: 1 1 140px; font: 600 17px/1.25 var(--serif); text-decoration: none; padding: 10px 0; }
+.mini { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
+.mini button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--chip); color: var(--wine); font-size: 20px; }
+.picked .x { width: 44px; height: 44px; border: 0; background: none; font-size: 18px; color: var(--muted); }
+.shop b { color: var(--wine); }
+.from { display: block; font-size: 13px; color: var(--muted); }
