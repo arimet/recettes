@@ -58,3 +58,11 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.15; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Timers */
+#timers { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); width: calc(100% - 20px); max-width: calc(var(--col) - 20px); display: grid; gap: 6px; z-index: 11; }
+.timer { display: flex; align-items: center; gap: 10px; background: var(--cream); border: 2px solid var(--wine); border-radius: 14px; padding: 2px 2px 2px 14px; font-size: 15px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.timer .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.timer b { font-variant-numeric: tabular-nums; font-size: 18px; }
+.timer button { border: 0; background: none; width: 44px; height: 44px; font-size: 18px; }
+.timer.done { background: var(--wine); color: #fff; }

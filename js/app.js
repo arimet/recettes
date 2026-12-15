@@ -1,6 +1,7 @@
 import { createStore } from './lib/store.js'
 import { parseRoute } from './lib/route.js'
 import { renderHome } from './views/home.js'
+import { initTimers } from './timers.js'
 
 const memoryStorage = { getItem: () => null, setItem() {}, removeItem() {} }
 let storage
@@ -20,6 +21,7 @@ async function start() {
   }
   const store = createStore(storage ?? memoryStorage)
   const ctx = { recipes, byId: new Map(recipes.map(r => [r.id, r])), aisles, store, rerender: render }
+  initTimers(document.getElementById('timers'), store)
   let cleanup = null
   let lastHash = null
 
