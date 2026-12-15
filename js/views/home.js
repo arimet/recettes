@@ -24,6 +24,7 @@ export function recipeMeta(r) {
 export const choiceLabel = n => `<b>${n}</b> recette${n > 1 ? 's' : ''} choisie${n > 1 ? 's' : ''}`
 
 export function renderHome(root, ctx) {
+  document.title = 'Recettes'
   root.innerHTML = `
     <header class="hero"><div class="wrap">
       <p class="cap">Recettes</p>
