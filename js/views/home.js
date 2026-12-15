@@ -3,55 +3,55 @@ import { CATEGORIES } from '../lib/vocabulary.js'
 import { formatDuration } from '../lib/time.js'
 import { portionsLabel } from '../lib/quantity.js'
 import { esc } from '../lib/html.js'
-
-const FILTERS = [{ id: 'tout', label: 'Tout' }, ...CATEGORIES.map(c => ({ id: c.id, label: c.plural })), { id: 'carnet', label: 'Carnet' }]
+import { dish } from '../illus/index.js'
+import { ICONS } from '../icons.js'
 
 // Kept between visits so coming back from a recipe keeps the search.
 let query = ''
-let filter = 'tout'
+let carnetOnly = false
 
 export const totalMinutes = r => (r.times ?? []).reduce((sum, t) => sum + t.min, 0)
 
+// Time and portions, as shown under a recipe's title.
 export function recipeMeta(r) {
-  const parts = [CATEGORIES.find(c => c.id === r.category)?.label]
   const total = totalMinutes(r)
-  if (total) parts.push(formatDuration(total))
-  if (r.portionsNote) parts.push(r.portionsNote)
-  else if (r.portions) parts.push(portionsLabel(r.portions.count, r.portions.unit))
-  return parts.filter(Boolean).join(' · ')
+  return [total && formatDuration(total), r.portionsNote ?? (r.portions && portionsLabel(r.portions.count, r.portions.unit))].filter(Boolean).join(' · ')
 }
 
-export const choiceLabel = n => `<b>${n}</b> recette${n > 1 ? 's' : ''} choisie${n > 1 ? 's' : ''}`
+const addButton = (r, on) => `<button class="add" data-add="${r.id}" aria-pressed="${on}" aria-label="${on ? 'Retirer des courses' : 'Ajouter aux courses'} : ${esc(r.title)}">${on ? ICONS.check : ICONS.plus}</button>`
 
 export function renderHome(root, ctx) {
   document.title = 'Recettes'
+  const count = c => ctx.recipes.filter(r => r.category === c).length
   root.innerHTML = `
-    <header class="hero"><div class="wrap">
-      <p class="cap">Recettes</p>
-      <h1>Qu'est-ce qu'on mange ?</h1>
-      <label class="search"><span class="sr-only">Chercher une recette ou un ingrédient</span>
-        <input type="search" id="q" enterkeyhint="search" autocomplete="off" placeholder="Une recette, ou un ingrédient : « poireaux »" value="${esc(query)}"></label>
-    </div></header>
-    <nav class="chips" aria-label="Catégories">${FILTERS.map(f =>
-      `<button class="chip" data-filter="${f.id}" aria-pressed="${f.id === filter}">${f.label}</button>`).join('')}</nav>
-    <ul class="list" id="list"></ul>
-    <div id="bar"></div>`
-  const list = root.querySelector('#list')
-  const bar = root.querySelector('#bar')
+    <header class="wrap top">
+      <div class="plaque"><h1>Recettes</h1></div>
+      <p class="lede">Le carnet de cuisine de la famille, rangé sur l'étagère.</p>
+      <label class="search">${ICONS.search}<span class="sr-only">Chercher une recette ou un ingrédient</span>
+        <input type="search" id="q" enterkeyhint="search" autocomplete="off" placeholder="Plat ou ingrédient : poireaux…" value="${esc(query)}"></label>
+      <div class="shelves-nav" role="group" aria-label="Aller à une étagère">
+        ${CATEGORIES.map(c => `<button data-jump="${c.id}" style="--c:var(--${c.id})">${c.plural} <small>${count(c.id)}</small></button>`).join('')}
+        <button class="carnet-filter" data-carnet aria-pressed="${carnetOnly}">Carnet seulement</button>
+      </div>
+    </header>
+    <div class="wrap" id="shelves"></div>`
+  const shelves = root.querySelector('#shelves')
 
   const update = () => {
-    const found = filterRecipes(ctx.recipes, { query, filter })
-    list.innerHTML = found.length ? found.map(r => {
-      const on = ctx.store.isSelected(r.id)
-      return `<li class="item">
-        <a href="#/r/${r.id}"><span class="t">${esc(r.title)}${r.carnet ? ' <span class="tag">Carnet</span>' : ''}</span>
-          <span class="m">${esc(recipeMeta(r))}</span></a>
-        <button class="add" data-add="${r.id}" aria-pressed="${on}" aria-label="${on ? 'Retirer des courses' : 'Ajouter aux courses'} : ${esc(r.title)}">${on ? '✓' : '+'}</button>
-      </li>`
-    }).join('') : '<li class="empty">Aucune recette ne correspond.</li>'
-    const n = ctx.store.getSelection().filter(id => ctx.byId.has(id)).length
-    bar.innerHTML = n ? `<div class="bar"><span class="grow">${choiceLabel(n)}</span>
-      <a class="b2" href="#/imprimer">PDF</a><a class="b" href="#/courses">Courses →</a></div>` : ''
+    const found = filterRecipes(ctx.recipes, { query, filter: carnetOnly ? 'carnet' : 'tout' })
+    const groups = CATEGORIES.map(c => [c, found.filter(r => r.category === c.id)]).filter(([, list]) => list.length)
+    shelves.innerHTML = groups.length ? groups.map(([c, list]) => `
+      <section class="shelf" id="shelf-${c.id}" style="--c:var(--${c.id})" aria-labelledby="h-${c.id}">
+        <h2 id="h-${c.id}">${c.plural} <small>${list.length} recette${list.length > 1 ? 's' : ''}</small></h2>
+        <ul class="planks">${list.map(r => `<li>
+          <a class="label" href="#/r/${r.id}">
+            <span class="dish">${dish(r.id)}</span>
+            <span class="card"><h3>${esc(r.title)}</h3><span class="m">${esc(recipeMeta(r))}</span></span>
+          </a>
+          ${r.carnet ? '<span class="stamp" aria-label="Recette du carnet">Carnet</span>' : ''}
+          ${addButton(r, ctx.store.isSelected(r.id))}
+        </li>`).join('')}</ul>
+      </section>`).join('') : '<p class="empty">Aucune recette ne correspond.</p>'
   }
 
   root.oninput = e => {
@@ -60,16 +60,25 @@ export function renderHome(root, ctx) {
     update()
   }
   root.onclick = e => {
-    const chip = e.target.closest('[data-filter]')
-    if (chip) {
-      filter = chip.dataset.filter
-      root.querySelectorAll('[data-filter]').forEach(c => c.setAttribute('aria-pressed', c === chip))
+    const jump = e.target.closest('[data-jump]')
+    if (jump) {
+      const shelf = root.querySelector(`#shelf-${jump.dataset.jump}`)
+      if (shelf) shelf.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }
+    const carnet = e.target.closest('[data-carnet]')
+    if (carnet) {
+      carnetOnly = !carnetOnly
+      carnet.setAttribute('aria-pressed', carnetOnly)
       update()
     }
     const add = e.target.closest('[data-add]')
     if (add) {
       ctx.store.toggleSelected(add.dataset.add)
-      update()
+      const on = ctx.store.isSelected(add.dataset.add)
+      const r = ctx.byId.get(add.dataset.add)
+      add.outerHTML = addButton(r, on)
+      root.querySelector(`[data-add="${r.id}"]`).focus()
+      ctx.refreshNav()
     }
   }
   update()

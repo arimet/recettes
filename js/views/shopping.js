@@ -1,57 +1,68 @@
 import { buildShoppingList, shoppingText } from '../lib/shopping.js'
 import { portionsLabel, portionStep, clampPortions } from '../lib/quantity.js'
 import { esc } from '../lib/html.js'
+import { dish } from '../illus/index.js'
+import { plate } from '../illus/base.js'
+import { ICONS } from '../icons.js'
 
 export function renderShopping(root, ctx) {
   const { store, byId } = ctx
   const canShare = !!(navigator.share || navigator.clipboard)
   document.title = 'Courses · Recettes'
   root.innerHTML = `
-    <header class="hero"><div class="wrap">
-      <p class="cap"><a href="#/">‹ Recettes</a></p>
-      <h1>Courses</h1>
-    </div></header>
-    <div class="wrap" id="body"></div>
-    <div id="bar"></div>`
+    <header class="wrap top">
+      <div class="plaque"><h1>Courses</h1></div>
+      <div class="shop-head"><p class="lede" id="progress" aria-live="polite"></p>
+        ${canShare ? `<button class="btn" data-share hidden>${ICONS.share}Partager la liste</button>` : ''}</div>
+    </header>
+    <div class="wrap" id="body"></div>`
   const body = root.querySelector('#body')
-  const bar = root.querySelector('#bar')
+  const progress = root.querySelector('#progress')
+  const shareBtn = root.querySelector('[data-share]')
   let groups = []
 
   const selection = () => store.getSelection().filter(id => byId.has(id)).map(id => {
     const r = byId.get(id)
     return { id, portions: r.portions ? store.getPortions(id) ?? r.portions.count : null }
   })
-  const drawBar = () => {
+  const drawProgress = () => {
     const keys = groups.flatMap(g => g.items.map(i => i.key))
-    if (!keys.length) { bar.innerHTML = ''; return }
+    if (shareBtn) shareBtn.hidden = !keys.length
+    if (!keys.length) { progress.textContent = 'Choisissez des recettes : leurs ingrédients s\'additionnent ici, rayon par rayon.'; return }
     const checks = store.getChecks()
-    bar.innerHTML = `<div class="bar"><span class="grow"><b>${keys.filter(k => checks.has(k)).length}</b> / ${keys.length} dans le panier</span>
-      ${canShare ? '<button class="b" data-share>Partager</button>' : ''}</div>`
+    progress.innerHTML = `<b>${keys.filter(k => checks.has(k)).length}</b> sur ${keys.length} dans le panier`
   }
   const draw = () => {
     const picked = selection()
     groups = buildShoppingList(picked, byId, ctx.aisles)
+    ctx.refreshNav()
     if (!picked.length) {
-      body.innerHTML = `<p class="empty">Aucune recette choisie pour l'instant.</p><p><a href="#/">Voir les recettes</a></p>`
-      drawBar()
+      body.innerHTML = `<div class="sheet empty-sheet"><svg viewBox="0 0 200 200" aria-hidden="true">${plate()}</svg>
+        <p>Aucune recette choisie pour l'instant.</p><a class="btn primary" href="#/">${ICONS.plate}Choisir des recettes</a></div>`
+      drawProgress()
       return
     }
     const checks = store.getChecks()
     body.innerHTML = `
       <ul class="picked">${picked.map(({ id, portions }) => {
         const r = byId.get(id)
-        return `<li><a href="#/r/${id}">${esc(r.title)}</a>
-          ${r.portions ? `<span class="mini"><button data-portion="-1" data-id="${id}" aria-label="Moins : ${esc(r.title)}">−</button>
+        return `<li style="--c:var(--${r.category})">
+          <a class="mini-dish" href="#/r/${id}" tabindex="-1" aria-hidden="true">${dish(id)}</a>
+          <div class="picked-txt"><a class="t" href="#/r/${id}">${esc(r.title)}</a>
+          ${r.portions ? `<span class="mini"><button data-portion="-1" data-id="${id}" aria-label="Moins : ${esc(r.title)}">${ICONS.minus}</button>
             <span>${esc(portionsLabel(portions, r.portions.unit))}</span>
-            <button data-portion="1" data-id="${id}" aria-label="Plus : ${esc(r.title)}">+</button></span>` : ''}
-          <button class="x" data-remove="${id}" aria-label="Retirer : ${esc(r.title)}">✕</button></li>`
+            <button data-portion="1" data-id="${id}" aria-label="Plus : ${esc(r.title)}">${ICONS.plus}</button></span>` : ''}</div>
+          <button class="x" data-remove="${id}" aria-label="Retirer : ${esc(r.title)}">${ICONS.close}</button></li>`
       }).join('')}</ul>
-      ${groups.map(g => `<h2 class="cap sec">${g.aisle === 'Placard' ? 'Placard (à vérifier)' : esc(g.aisle)}</h2>
+      <div class="aisles">${groups.map(g => `<section class="sheet aisle"><h2>${g.aisle === 'Placard' ? 'Placard <small>à vérifier</small>' : esc(g.aisle)}</h2>
         <ul class="ing shop">${g.items.map(i => `<li><label><input type="checkbox" data-key="${esc(i.key)}"${checks.has(i.key) ? ' checked' : ''}>
-          <span>${i.amounts ? `<b>${esc(i.amounts)}</b> ` : ''}${esc(i.name)}${i.recipes.length > 1 ? `<small class="from">${esc(i.recipes.join(' · '))}</small>` : ''}</span>
-        </label></li>`).join('')}</ul>`).join('')}
-      <div class="actions"><button data-clear>Vider la sélection</button></div>`
-    drawBar()
+          <span class="n">${i.amounts ? `<b>${esc(i.amounts)}</b> ` : ''}${esc(i.name)}${i.recipes.length > 1 ? `<small class="from">${esc(i.recipes.join(' · '))}</small>` : ''}</span>
+        </label></li>`).join('')}</ul></section>`).join('')}</div>
+      <div class="shop-actions">
+        <a class="btn" href="#/imprimer">${ICONS.print}PDF des recettes</a>
+        <button class="btn danger" data-clear>${ICONS.close}Vider la sélection</button>
+      </div>`
+    drawProgress()
   }
 
   root.onclick = async e => {
@@ -62,6 +73,7 @@ export function renderShopping(root, ctx) {
       const now = store.getPortions(r.id) ?? r.portions.count
       store.setPortions(r.id, clampPortions(now + Number(p.dataset.portion) * portionStep(r.portions.count), r.portions.count))
       draw()
+      root.querySelector(`[data-portion="${p.dataset.portion}"][data-id="${r.id}"]`)?.focus()
     }
     const rm = t.closest('[data-remove]')
     if (rm) { store.toggleSelected(rm.dataset.remove); draw() }
@@ -74,8 +86,8 @@ export function renderShopping(root, ctx) {
       } else {
         try {
           await navigator.clipboard.writeText(text)
-          share.textContent = 'Liste copiée'
-          setTimeout(() => { share.textContent = 'Partager' }, 2000)
+          share.lastChild.textContent = 'Liste copiée'
+          setTimeout(() => { share.lastChild.textContent = 'Partager la liste' }, 2000)
         } catch { /* clipboard refused */ }
       }
     }
@@ -84,7 +96,8 @@ export function renderShopping(root, ctx) {
     const box = e.target.closest('[data-key]')
     if (!box) return
     store.toggleCheck(box.dataset.key)
-    drawBar()
+    drawProgress()
   }
+  root.oninput = null
   draw()
 }

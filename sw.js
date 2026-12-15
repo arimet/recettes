@@ -1,9 +1,10 @@
 // The whole app is cached on the first visit, so the kitchen never needs the network.
 // Later visits answer from the cache and refresh it in the background.
-const CACHE = 'recettes-v4'
+const CACHE = 'recettes-v5'
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/print.css',
-  'data/recipes.json', 'data/aisles.json', 'fonts/fraunces.woff2', 'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png',
-  'js/app.js', 'js/timers.js', 'js/lib/html.js', 'js/lib/quantity.js', 'js/lib/route.js', 'js/lib/search.js',
+  'data/recipes.json', 'data/aisles.json', 'fonts/abril-fatface.woff2', 'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png',
+  'js/app.js', 'js/timers.js', 'js/icons.js', 'js/illus/index.js', 'js/illus/base.js', 'js/illus/originals.js',
+  'js/illus/mains.js', 'js/illus/desserts-a.js', 'js/illus/desserts-b.js', 'js/illus/others.js', 'js/lib/html.js', 'js/lib/quantity.js', 'js/lib/route.js', 'js/lib/search.js',
   'js/lib/shopping.js', 'js/lib/steps.js', 'js/lib/glossary.js', 'js/lib/store.js', 'js/lib/time.js', 'js/lib/validate.js',
   'js/lib/vocabulary.js', 'js/views/home.js', 'js/views/print.js', 'js/views/recipe.js', 'js/views/shopping.js']
 

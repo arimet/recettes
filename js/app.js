@@ -5,6 +5,7 @@ import { renderRecipe } from './views/recipe.js'
 import { renderShopping } from './views/shopping.js'
 import { renderPrint } from './views/print.js'
 import { initTimers } from './timers.js'
+import { ICONS } from './icons.js'
 
 const memoryStorage = { getItem: () => null, setItem() {}, removeItem() {} }
 let storage
@@ -23,7 +24,16 @@ async function start() {
     return
   }
   const store = createStore(storage ?? memoryStorage)
-  const ctx = { recipes, byId: new Map(recipes.map(r => [r.id, r])), aisles, store, rerender: render }
+  const nav = document.getElementById('nav')
+  const ctx = { recipes, byId: new Map(recipes.map(r => [r.id, r])), aisles, store, rerender: render, refreshNav }
+  // Recettes / Courses: tabs at the bottom of a phone, a pill at the top right of a computer.
+  function refreshNav() {
+    const view = parseRoute(location.hash).view
+    const n = store.getSelection().filter(id => ctx.byId.has(id)).length
+    const cur = v => (view === v ? ' aria-current="page"' : '')
+    nav.innerHTML = `<a href="#/"${cur('home')}>${ICONS.plate}Recettes</a>
+      <a href="#/courses"${cur('shopping')}>${ICONS.basket}Courses${n ? ` <span class="count" aria-label="${n} recette${n > 1 ? 's' : ''}">${n}</span>` : ''}</a>`
+  }
   initTimers(document.getElementById('timers'), store)
   let cleanup = null
   let lastHash = null
@@ -32,6 +42,8 @@ async function start() {
     cleanup?.()
     const route = parseRoute(location.hash)
     root.className = route.view
+    document.body.dataset.view = route.view
+    refreshNav()
     cleanup = (views[route.view] ?? views.home)(root, ctx, route) ?? null
     if (location.hash !== lastHash) scrollTo(0, 0)
     lastHash = location.hash

@@ -1,5 +1,6 @@
 import { formatRemaining } from './lib/time.js'
 import { esc } from './lib/html.js'
+import { ICONS } from './icons.js'
 
 let tray, store, status, audio = null, interval = null, shape = ''
 
@@ -62,11 +63,11 @@ function tick() {
   if (next !== shape) {
     shape = next
     tray.innerHTML = timers.map(t => `<div class="timer${t.endsAt <= now ? ' done' : ''}">
-      <span class="grow">${esc(t.recipeTitle)} · ${esc(t.label)}</span>
+      ${ICONS.clock}<span class="grow">${esc(t.recipeTitle)} · ${esc(t.label)}</span>
       <b data-left="${t.id}">${left(t)}</b>
-      <button data-stop="${t.id}" aria-label="Arrêter le minuteur">✕</button></div>`).join('')
+      <button data-stop="${t.id}" aria-label="Arrêter le minuteur : ${esc(t.label)}">${ICONS.close}</button></div>`).join('')
     // Keep the page's last buttons reachable above the tray.
-    document.body.style.paddingBottom = timers.length ? `calc(${120 + tray.offsetHeight}px + env(safe-area-inset-bottom))` : ''
+    document.body.style.paddingBottom = timers.length ? `calc(${110 + tray.offsetHeight}px + env(safe-area-inset-bottom))` : ''
   } else {
     for (const t of timers) tray.querySelector(`[data-left="${t.id}"]`).textContent = left(t)
   }

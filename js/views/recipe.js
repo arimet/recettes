@@ -5,6 +5,8 @@ import { formatDuration } from '../lib/time.js'
 import { CATEGORIES } from '../lib/vocabulary.js'
 import { esc } from '../lib/html.js'
 import { startTimer } from '../timers.js'
+import { dish } from '../illus/index.js'
+import { ICONS } from '../icons.js'
 
 const factorOf = (recipe, portions) => (portions && recipe.portions ? portions / recipe.portions.count : 1)
 
@@ -22,15 +24,15 @@ function stepHtml(text, factor, interactive, seen) {
     if (s.type === 'text') return interactive ? termsHtml(s.text, seen) : esc(s.text)
     if (s.type === 'qty') return factor === 1 ? esc(s.text) : `<b class="qs">${formatAmount({ qty: s.qty, qtyMax: s.qtyMax ?? undefined, unit: s.unit }, factor)}</b>`
     return interactive
-      ? `<button class="timer-chip" data-timer="${s.minutes}" data-label="${esc(s.label)}" aria-label="Lancer un minuteur : ${esc(s.label)}"><span class="ico">⏱ </span>${esc(s.label)}</button>`
+      ? `<button class="timer-chip" data-timer="${s.minutes}" data-label="${esc(s.label)}" aria-label="Lancer un minuteur : ${esc(s.label)}">${ICONS.clock}${esc(s.label)}</button>`
       : esc(s.label)
   }).join('')
 }
 
-// Ingredients, steps, notes and source. Shared by the cooking screen and the print view.
-export function recipeBodyHtml(recipe, portions, { interactive, cooking = { checked: [], step: null } }) {
+// Ingredients, steps and notes as separate blocks, for the cooking screen and the print view.
+export function recipeParts(recipe, portions, { interactive, cooking = { checked: [], step: null } }) {
   const factor = factorOf(recipe, portions)
-  const sections = recipe.sections.map((sec, si) => `
+  const ingredients = recipe.sections.map((sec, si) => `
     ${sec.name ? `<h3 class="sub">${esc(sec.name)}</h3>` : ''}
     <ul class="ing">${sec.items.map((ing, ii) => {
       const key = `${si}-${ii}`
@@ -47,54 +49,71 @@ export function recipeBodyHtml(recipe, portions, { interactive, cooking = { chec
     const state = cooking.step == null ? '' : i === cooking.step ? ' cur' : i < cooking.step ? ' past' : ''
     return `<li class="step${state}" data-step="${i}"${i === cooking.step ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><div>${stepHtml(text, factor, interactive, seen)}</div></li>`
   }).join('')
-  return `<div class="cols">
-    <section class="ings"><h2 class="cap sec">Ingrédients</h2>${sections}</section>
-    <div>
-      <section><h2 class="cap sec">Préparation</h2><ol class="steps">${steps}</ol></section>
-      ${recipe.notes?.length ? `<section><h2 class="cap sec">Notes</h2><ul class="notes">${recipe.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
-      ${recipe.source ? `<p class="source">Source : ${esc(recipe.source)}</p>` : ''}
-    </div></div>`
+  const notes = (recipe.notes?.length ? `<ul class="notes">${recipe.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '') +
+    (recipe.source ? `<p class="source">Source : ${esc(recipe.source)}</p>` : '')
+  return { ingredients, steps, notes }
+}
+
+// The whole body in one block, for the print view.
+export function recipeBodyHtml(recipe, portions, opts) {
+  const { ingredients, steps, notes } = recipeParts(recipe, portions, opts)
+  return `<section class="sheet"><h2>Ingrédients</h2>${ingredients}</section>
+    <section class="sheet"><h2>Préparation</h2><ol class="steps">${steps}</ol></section>
+    ${notes ? `<section class="sheet"><h2>Notes</h2>${notes}</section>` : ''}`
 }
 
 export function renderRecipe(root, ctx, route) {
   const recipe = ctx.byId.get(route.id)
   if (!recipe) {
     document.title = 'Recettes'
-    root.innerHTML = `<div class="wrap missing"><p>Recette introuvable.</p><p><a href="#/">Voir toutes les recettes</a></p></div>`
+    root.innerHTML = `<div class="wrap missing"><div class="sheet"><h1>Recette introuvable</h1><p><a href="#/">Voir toutes les recettes</a></p></div></div>`
     return
   }
   const { store } = ctx
   const id = recipe.id
   const category = CATEGORIES.find(c => c.id === recipe.category)?.label ?? ''
-  const tags = [recipe.carnet && 'Carnet', ...(recipe.tags ?? [])].filter(Boolean)
   const canShare = !!(navigator.share || navigator.clipboard)
   let portions = recipe.portions ? store.getPortions(id) ?? recipe.portions.count : null
   let cooking = store.getCooking(id)
   document.title = `${recipe.title} · Recettes`
+  const notes = recipeParts(recipe, portions, { interactive: false }).notes
 
-  root.innerHTML = `
-    <header class="hero"><div class="wrap">
-      <p class="cap"><a href="#/">‹ Recettes</a> · ${esc(category)}</p>
-      <h1>${esc(recipe.title)}</h1>
-      <p class="meta">${esc((recipe.times ?? []).map(t => `${t.label} ${formatDuration(t.min)}`).join(' · '))}
-        ${tags.map(t => `<span class="tag">${esc(t)}</span>`).join(' ')}</p>
-      <p class="awake" hidden>☀︎ L'écran reste allumé</p>
-    </div></header>
-    <div class="wrap">
-      ${recipe.portions ? `<div class="portion"><span aria-live="polite" id="pl"></span><span class="btns">
-        <button data-portion="-1" aria-label="Moins">−</button><button data-portion="1" aria-label="Plus">+</button></span></div>` : ''}
-      ${recipe.portionsNote ? `<p class="hint">La recette indique ${esc(recipe.portionsNote)}.</p>` : ''}
-      <p class="hint warn" id="warn" hidden>Étapes écrites pour ${recipe.portions ? esc(portionsLabel(recipe.portions.count, recipe.portions.unit)) : ''} : les nombres de pièces n'y sont pas recalculés.</p>
-      <div id="body"></div>
-      <div class="actions">
-        <button id="sel"></button>
-        <button data-print>Imprimer / PDF</button>
-        ${canShare ? '<button data-share>Partager</button>' : ''}
-        <button data-reset>Recommencer</button>
+  root.innerHTML = `<div class="r" style="--c:var(--${recipe.category})">
+    <div class="wrap r-wrap">
+      <div class="r-side">
+        <div class="r-top">
+          <a class="back" href="#/">${ICONS.back}Recettes</a>
+          <div class="r-dish">${dish(id)}${recipe.carnet ? '<span class="stamp" aria-label="Recette du carnet">Carnet</span>' : ''}</div>
+          <div class="r-plank"></div>
+        </div>
+        <div class="r-label">
+          <h1>${esc(recipe.title)}</h1>
+          <p class="r-meta">${[esc(category), ...(recipe.times ?? []).map(t => `${esc(t.label)} <b>${formatDuration(t.min)}</b>`)].map(x => `<span>${x}</span>`).join('')}</p>
+          <div class="r-actions">
+            <button class="btn primary" id="sel"></button>
+            <button class="btn icon-only" data-print aria-label="Imprimer ou enregistrer en PDF">${ICONS.print}</button>
+            ${canShare ? `<button class="btn icon-only" data-share aria-label="Partager">${ICONS.share}</button>` : ''}
+          </div>
+          <p class="awake" hidden>${ICONS.sun}L'écran reste allumé</p>
+        </div>
+        ${recipe.portions ? `<div class="portions"><span>Pour <b id="pl" aria-live="polite"></b></span><span class="pm">
+          <button data-portion="-1" aria-label="Moins">${ICONS.minus}</button><button data-portion="1" aria-label="Plus">${ICONS.plus}</button></span></div>` : ''}
+        ${recipe.portionsNote ? `<p class="hint">La recette indique ${esc(recipe.portionsNote)}.</p>` : ''}
+        <p class="hint warn" id="warn" hidden>Étapes écrites pour ${recipe.portions ? esc(portionsLabel(recipe.portions.count, recipe.portions.unit)) : ''} : les nombres de pièces n'y sont pas recalculés.</p>
+        <section class="sheet"><h2>Ingrédients</h2><div id="ings"></div></section>
+      </div>
+      <div class="r-main">
+        <section class="sheet">
+          <div class="sheet-head"><h2>Préparation</h2><button class="link" data-reset>${ICONS.reset}Recommencer</button></div>
+          <ol class="steps" id="steps"></ol>
+        </section>
+        ${notes ? `<section class="sheet"><h2>Notes</h2>${notes}</section>` : ''}
       </div>
     </div>
-    <div id="bar"></div>`
-  const body = root.querySelector('#body')
+    <div id="bar"></div>
+  </div>`
+  const ings = root.querySelector('#ings')
+  const stepsEl = root.querySelector('#steps')
   const bar = root.querySelector('#bar')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -103,26 +122,28 @@ export function renderRecipe(root, ctx, route) {
       root.querySelector('#pl').textContent = portionsLabel(portions, recipe.portions.unit)
       root.querySelector('#warn').hidden = portions === recipe.portions.count
     }
-    body.innerHTML = recipeBodyHtml(recipe, portions, { interactive: true, cooking })
+    const parts = recipeParts(recipe, portions, { interactive: true, cooking })
+    ings.innerHTML = parts.ingredients
+    stepsEl.innerHTML = parts.steps
   }
   const drawSelect = () => {
     const on = store.isSelected(id)
     const sel = root.querySelector('#sel')
-    sel.textContent = on ? '✓ Dans les courses' : '+ Ajouter aux courses'
+    sel.innerHTML = on ? `${ICONS.check}Dans les courses` : `${ICONS.basket}Aux courses`
     sel.setAttribute('aria-pressed', on)
   }
   const drawBar = () => {
     const n = recipe.steps.length
     const s = cooking.step
-    bar.innerHTML = `<div class="bar">${s == null
-      ? `<span class="grow">${n} étape${n > 1 ? 's' : ''}</span><button class="b" data-next>Commencer ↓</button>`
-      : `<span class="grow">Étape <b>${s + 1}</b> / ${n}</span>${s < n - 1
-        ? '<button class="b" data-next>Étape suivante ↓</button>' : '<span class="b">Bon appétit !</span>'}`}</div>`
+    bar.innerHTML = `<div class="cookbar">${s == null
+      ? `<span>${n} étape${n > 1 ? 's' : ''}</span><button class="btn" data-next>Commencer${ICONS.down}</button>`
+      : `<span>Étape <b>${s + 1}</b> sur ${n}</span>${s < n - 1
+        ? `<button class="btn" data-next>Étape suivante${ICONS.down}</button>` : '<span class="btn done">Bon appétit !</span>'}`}</div>`
   }
   const goTo = i => {
     cooking = { ...cooking, step: i }
     store.setCooking(id, cooking)
-    body.querySelectorAll('.step').forEach((el, j) => {
+    stepsEl.querySelectorAll('.step').forEach((el, j) => {
       el.className = 'step' + (j === i ? ' cur' : j < i ? ' past' : '')
       if (j === i) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current')
     })
@@ -145,9 +166,9 @@ export function renderRecipe(root, ctx, route) {
     if (t.closest('[data-next]')) {
       const next = cooking.step == null ? 0 : cooking.step + 1
       goTo(next)
-      body.querySelector(`[data-step="${next}"]`).scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
+      stepsEl.querySelector(`[data-step="${next}"]`).scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
     }
-    if (t.closest('#sel')) { store.toggleSelected(id); drawSelect() }
+    if (t.closest('#sel')) { store.toggleSelected(id); drawSelect(); ctx.refreshNav() }
     if (t.closest('[data-print]')) print()
     if (t.closest('[data-reset]')) {
       store.resetCooking(id)
@@ -162,8 +183,9 @@ export function renderRecipe(root, ctx, route) {
       } else {
         try {
           await navigator.clipboard.writeText(location.href)
-          share.textContent = 'Lien copié'
-          setTimeout(() => { share.textContent = 'Partager' }, 2000)
+          share.setAttribute('aria-label', 'Lien copié')
+          share.classList.add('copied')
+          setTimeout(() => { share.setAttribute('aria-label', 'Partager'); share.classList.remove('copied') }, 2000)
         } catch { /* clipboard refused */ }
       }
     }
@@ -176,6 +198,7 @@ export function renderRecipe(root, ctx, route) {
     cooking = { ...cooking, checked }
     store.setCooking(id, cooking)
   }
+  root.oninput = null
 
   drawBody()
   drawSelect()
@@ -192,6 +215,7 @@ export function renderRecipe(root, ctx, route) {
       if (!alive) { l.release().catch(() => {}); return }
       lock = l
       awake.hidden = false
+      l.addEventListener?.('release', () => { awake.hidden = true })
     } catch { /* refused or unsupported */ }
   }
   const onVisible = () => { if (document.visibilityState === 'visible') requestLock() }
