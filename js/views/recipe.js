@@ -22,6 +22,7 @@ const termsHtml = (text, seen) => splitTerms(text, seen).map(p => p.def
 function stepHtml(text, factor, interactive, seen) {
   return parseStep(text).map(s => {
     if (s.type === 'text') return interactive ? termsHtml(s.text, seen) : esc(s.text)
+    if (s.type === 'temp') return `<b class="temp">${ICONS.thermo}${interactive ? termsHtml(s.text, seen) : esc(s.text)}</b>`
     if (s.type === 'qty') return factor === 1 ? esc(s.text) : `<b class="qs">${formatAmount({ qty: s.qty, qtyMax: s.qtyMax ?? undefined, unit: s.unit }, factor)}</b>`
     return interactive
       ? `<button class="timer-chip" data-timer="${s.minutes}" data-label="${esc(s.label)}" aria-label="Lancer un minuteur : ${esc(s.label)}">${ICONS.clock}${esc(s.label)}</button>`
@@ -38,8 +39,8 @@ export function recipeParts(recipe, portions, { interactive, cooking = { checked
       const key = `${si}-${ii}`
       const name = ingredientName(ing, factor)
       const note = [ing.note, ing.optional && 'facultatif'].filter(Boolean).join(', ')
-      const inner = `<span class="q">${esc(formatAmount(ing, factor))}</span>
-        <span class="n">${ing.recipe ? `<a href="#/r/${ing.recipe}">${esc(name)}</a>` : esc(name)}${note ? ` <small>${esc(note)}</small>` : ''}</span>`
+      const amount = formatAmount(ing, factor)
+      const inner = `<span class="n">${amount ? `<b class="q">${esc(amount)}</b> ` : ''}${ing.recipe ? `<a href="#/r/${ing.recipe}">${esc(name)}</a>` : esc(name)}${note ? ` <small>${esc(note)}</small>` : ''}</span>`
       return interactive
         ? `<li><label><input type="checkbox" data-check="${key}"${cooking.checked.includes(key) ? ' checked' : ''}>${inner}</label></li>`
         : `<li>${inner}</li>`
@@ -103,7 +104,7 @@ export function renderRecipe(root, ctx, route) {
         </div>
         ${recipe.portionsNote ? `<p class="hint">La recette indique ${esc(recipe.portionsNote)}.</p>` : ''}
         <p class="hint warn" id="warn" hidden>Étapes écrites pour ${recipe.portions ? esc(portionsLabel(recipe.portions.count, recipe.portions.unit)) : ''} : les nombres de pièces n'y sont pas recalculés.</p>
-        <div id="ings"></div>
+        <div id="ings"${recipe.sections.reduce((n, sec) => n + sec.items.length + (sec.name ? 1 : 0), 0) > 9 ? ' class="long"' : ''}></div>
         <button class="btn primary" id="sel"></button>
       </section>
       <div class="r-body${notes ? ' has-notes' : ''}">

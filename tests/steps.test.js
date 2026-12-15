@@ -15,8 +15,20 @@ test('parseStep quantities', () => {
   assert.equal(parseStep('verser 1/2 litre de lait')[1].unit, 'l')
   assert.equal(parseStep('arroser de 5 cl de cognac')[1].qty, 5)
   assert.equal(kinds("chauffer l'huile"), 'text')
-  assert.equal(kinds('four à 180 °C (th. 6)'), 'text')
   assert.equal(kinds("environ 10 mm d'épaisseur"), 'text')
+})
+
+test('parseStep temperatures', () => {
+  assert.deepEqual(parseStep("Chauffer l'huile à 180 °C."), [
+    { type: 'text', text: "Chauffer l'huile à " },
+    { type: 'temp', text: '180 °C' },
+    { type: 'text', text: '.' }])
+  assert.equal(parseStep('four à 180 °C (th. 6), 20 min')[1].text, '180 °C (th. 6)')
+  assert.equal(parseStep('Préchauffer le four th. 7 (220 °C)')[1].text, 'th. 7 (220 °C)')
+  assert.equal(parseStep('à four chaud, thermostat 6/7, 30 min')[1].text, 'thermostat 6/7')
+  assert.equal(parseStep('à four moyen, th. 5-6')[1].text, 'th. 5-6')
+  assert.equal(kinds('Cuire 1 h 30 à 160 °C'), 'text,timer,text,temp')
+  assert.equal(kinds('le thé vert'), 'text')
 })
 
 test('parseStep timers', () => {

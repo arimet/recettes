@@ -148,12 +148,12 @@ body[data-view="recipe"] #nav, body[data-view="print"] #nav { display: none; }
 .ing input { appearance: none; flex: none; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 50%; margin: 0; display: grid; place-items: center; background: var(--paper); }
 .ing input:checked { background: var(--c); border-color: var(--c); }
 .ing input:checked::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); }
-.ing .q { flex: 0 1 auto; min-width: 72px; max-width: 40%; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ing .q { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ing .n { flex: 1; min-width: 0; }
 .ing .n small { color: var(--ink-2); font-size: 15px; }
 .ing li:has(input:checked) .q, .ing li:has(input:checked) .n { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
 .steps { list-style: none; margin: 0; padding: 0; }
-.step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 14px 12px; margin: 4px -8px; border-radius: 14px; font-size: 20px; line-height: 1.6; cursor: pointer; position: relative; }
+.step { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 14px 12px; margin: 4px -8px; border-radius: 14px; font-size: 20px; line-height: 1.6; cursor: pointer; position: relative; }
 .step .n { font: 34px/1.05 var(--display); color: var(--c); }
 .step.past { color: var(--muted); }
 .step.past .n { color: #bdb5ad; }
@@ -161,6 +161,8 @@ body[data-view="recipe"] #nav, body[data-view="print"] #nav { display: none; }
 .qs { color: var(--c); }
 .timer-chip { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; border: 0; background: var(--c); color: #fff; border-radius: 999px; padding: 0 14px 0 10px; font-weight: 700; font-size: 18px; min-height: 44px; margin: 2px 0; line-height: 1; }
 .timer-chip .ico { width: 20px; height: 20px; }
+.temp { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-weight: 700; background: var(--wall); background: color-mix(in srgb, var(--c) 13%, var(--paper)); border-radius: 8px; padding: 1px 8px 1px 4px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 45%, transparent); }
+.temp .ico { width: 18px; height: 18px; color: var(--c); }
 .notes { margin: 0; padding-left: 20px; }
 .notes li { margin: 8px 0; }
 .source { font-size: 15px; color: var(--ink-2); margin: 14px 0 4px; }
@@ -230,6 +232,7 @@ body[data-view="recipe"] #nav, body[data-view="print"] #nav { display: none; }
   .planks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sheet .sheet-head h2 { font-size: 28px; }
   #ings { columns: 2; column-gap: 28px; }
+  #ings .ing li { border-bottom: 0; }
   #ings li { break-inside: avoid; }
   #ings .sub { break-after: avoid; }
   .aisles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; align-items: start; }
@@ -257,8 +260,8 @@ body[data-view="recipe"] #nav, body[data-view="print"] #nav { display: none; }
   .r-title h1 { font-size: 44px; }
   .r-meta { font-size: 17px; }
   .r-tools { align-self: end; margin-bottom: 8px; }
-  #ings { columns: 3; column-gap: 32px; }
-  .ing label { min-height: 38px; }
+  #ings.long { columns: 3; column-gap: 32px; }
+  .ing label { min-height: 36px; }
   .r-body.has-notes { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 20px; align-items: start; }
   .r-body:not(.has-notes) > .sheet { max-width: 860px; }
   .cookbar { right: max(18px, calc((100vw - var(--max)) / 2 + 18px)); }

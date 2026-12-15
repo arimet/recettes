@@ -14,6 +14,7 @@ export const ICONS = {
   share: icon('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
   down: icon('<path d="M12 5v14M6 13l6 6 6-6"/>'),
   close: icon('<path d="M6 6l12 12M18 6L6 18"/>'),
+  thermo: icon('<path d="M10 14.3V5a2 2 0 0 1 4 0v9.3a3.5 3.5 0 1 1-4 0z"/><path d="M12 9v8"/>'),
   sun: icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   reset: icon('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/>'),
 }

@@ -21,7 +21,8 @@ body { background: #fff; color: #000; padding: 0 !important; font-size: 11pt; li
 .step, .step.cur, .step.past { break-inside: avoid; grid-template-columns: 8mm 1fr; margin: 0; padding: 1.2mm 0; font-size: 11pt; color: inherit; background: none; box-shadow: none; }
 .step .n, .step.past .n { font-size: 14pt; color: var(--c); }
 .timer-chip { background: none; color: inherit; padding: 0; font-size: inherit; min-height: 0; }
-.timer-chip .ico { display: none; }
+.timer-chip .ico, .temp .ico { display: none; }
+.temp { background: none; padding: 0; }
 .term { text-decoration: none; }
 .cover { height: 240mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
 .cover h1 { font-size: 44pt; }

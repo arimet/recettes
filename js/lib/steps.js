@@ -2,8 +2,12 @@ const N = String.raw`\d+(?:[,/]\d+)?`
 const TIME = String.raw`(?<t1>${N})(?:\s*à\s*(?<t2>${N}))?\s*(?:(?<tm>minutes?|min|mn)(?:\s*(?<tms>\d{2})(?!\d))?|(?<th>heures?|d['’]heure|h)(?:\s*(?<thm>\d{2})(?!\d))?)`
 const SPOON = String.raw`(?:cuill(?:erée|ère)s?|c\.)\s*à\s*`
 const QTY = String.raw`(?<q1>${N})(?:\s*à\s*(?<q2>${N}))?\s*(?<u>${SPOON}soupe|${SPOON}café|cuill(?:erée|ère)s?|pincées?|litres?|kg|cl|ml|dl|g|l)`
+// An oven or oil temperature, with its thermostat in brackets when the recipe gives both.
+const DEG = String.raw`\d+\s*°\s*C?`
+const THERMO = String.raw`(?:th\.|thermostat)\s*\d+(?:[/-]\d+)?`
+const TEMP = String.raw`(?<temp>${DEG}(?:\s*\(${THERMO}\))?|${THERMO}(?:\s*\(${DEG}\))?)`
 // No lookbehind: Safari before 16.4 refuses it and the whole app would not load.
-const RE = new RegExp(String.raw`(?:${TIME}|${QTY})(?![\p{L}'’])`, 'giu')
+const RE = new RegExp(String.raw`(?:${TIME}|${QTY}|${TEMP})(?![\p{L}'’])`, 'giu')
 const GLUED = /[\p{L}\d,/]/u
 const MAX_TIMER = 12 * 60
 
@@ -22,7 +26,7 @@ function unitOf(word) {
   return w
 }
 
-// Splits a step into plain text, quantities with a unit, and durations that become timers.
+// Splits a step into plain text, quantities with a unit, temperatures, and durations that become timers.
 export function parseStep(text) {
   const out = []
   let last = 0
@@ -43,6 +47,8 @@ export function parseStep(text) {
         : num(g.t1) * 60 + (g.thm ? Number(g.thm) : 0)
       if (minutes <= MAX_TIMER) out.push({ type: 'timer', minutes, label: m[0] })
       else pushText(m[0])
+    } else if (g.temp) {
+      out.push({ type: 'temp', text: m[0] })
     } else {
       out.push({ type: 'qty', qty: num(g.q1), qtyMax: num(g.q2), unit: unitOf(g.u), text: m[0] })
     }
