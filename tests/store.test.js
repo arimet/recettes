@@ -57,3 +57,25 @@ test('survives a storage that throws', () => {
   s.setTimers([{ id: 't' }])
   assert.deepEqual(s.getTimers(), [{ id: 't' }])
 })
+
+test('shopping ticks expire after 12 h', () => {
+  const storage = fakeStorage()
+  let t = 1_000_000
+  createStore(storage, () => t).toggleCheck('œufs')
+  t += 11 * H
+  assert.equal(createStore(storage, () => t).getChecks().has('œufs'), true)
+  t += H + 1
+  assert.equal(createStore(storage, () => t).getChecks().size, 0)
+})
+
+test('badly shaped stored values read as defaults', () => {
+  const s = createStore(fakeStorage({
+    'recettes.timers': '[null, {"id": "t"}]',
+    'recettes.portions': '{"a": "6", "b": 0, "c": -2, "d": 4}',
+  }))
+  assert.deepEqual(s.getTimers(), [])
+  assert.equal(s.getPortions('a'), null)
+  assert.equal(s.getPortions('b'), null)
+  assert.equal(s.getPortions('c'), null)
+  assert.equal(s.getPortions('d'), 4)
+})

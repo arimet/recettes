@@ -1,7 +1,10 @@
 const N = String.raw`\d+(?:[,/]\d+)?`
-const TIME = String.raw`(?<t1>${N})(?:\s*à\s*(?<t2>${N}))?\s*(?:(?<tm>minutes?|min|mn)|(?<th>heures?|h)(?:\s*(?<thm>\d{2})(?!\d))?)`
-const QTY = String.raw`(?<q1>${N})(?:\s*à\s*(?<q2>${N}))?\s*(?<u>cuillerées?\s+à\s+soupe|cuillerées?\s+à\s+café|c\.\s*à\s*soupe|c\.\s*à\s*café|pincées?|litres?|kg|cl|ml|dl|g|l)`
-const RE = new RegExp(String.raw`(?<![\p{L}\d,/])(?:${TIME}|${QTY})(?![\p{L}'’])`, 'giu')
+const TIME = String.raw`(?<t1>${N})(?:\s*à\s*(?<t2>${N}))?\s*(?:(?<tm>minutes?|min|mn)(?:\s*(?<tms>\d{2})(?!\d))?|(?<th>heures?|d['’]heure|h)(?:\s*(?<thm>\d{2})(?!\d))?)`
+const SPOON = String.raw`(?:cuill(?:erée|ère)s?|c\.)\s*à\s*`
+const QTY = String.raw`(?<q1>${N})(?:\s*à\s*(?<q2>${N}))?\s*(?<u>${SPOON}soupe|${SPOON}café|cuill(?:erée|ère)s?|pincées?|litres?|kg|cl|ml|dl|g|l)`
+// No lookbehind: Safari before 16.4 refuses it and the whole app would not load.
+const RE = new RegExp(String.raw`(?:${TIME}|${QTY})(?![\p{L}'’])`, 'giu')
+const GLUED = /[\p{L}\d,/]/u
 const MAX_TIMER = 12 * 60
 
 const num = s => {
@@ -12,8 +15,8 @@ const num = s => {
 
 function unitOf(word) {
   const w = word.toLowerCase().replace(/\s+/g, ' ')
-  if (w.includes('soupe')) return 'c. à soupe'
   if (w.includes('café')) return 'c. à café'
+  if (w.includes('soupe') || w.startsWith('cuill')) return 'c. à soupe'
   if (w.startsWith('pinc')) return 'pincée'
   if (w.startsWith('litre')) return 'l'
   return w
@@ -25,16 +28,19 @@ export function parseStep(text) {
   let last = 0
   const pushText = t => {
     if (!t) return
-    const prev = out.at(-1)
-    if (prev?.type === 'text') prev.text += t
+    const prev = out[out.length - 1]
+    if (prev && prev.type === 'text') prev.text += t
     else out.push({ type: 'text', text: t })
   }
   for (const m of text.matchAll(RE)) {
+    if (m.index > 0 && GLUED.test(text[m.index - 1])) continue
     pushText(text.slice(last, m.index))
     last = m.index + m[0].length
     const g = m.groups
     if (g.t1) {
-      const minutes = g.tm ? num(g.t1) : num(g.t1) * 60 + (g.thm ? Number(g.thm) : 0)
+      const minutes = g.tm
+        ? num(g.t1) + (g.tms ? Number(g.tms) / 60 : 0)
+        : num(g.t1) * 60 + (g.thm ? Number(g.thm) : 0)
       if (minutes <= MAX_TIMER) out.push({ type: 'timer', minutes, label: m[0] })
       else pushText(m[0])
     } else {

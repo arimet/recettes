@@ -54,3 +54,10 @@ test('shoppingText leaves out checked items and empty groups', () => {
   assert.equal(shoppingText(groups, new Set(['farine'])), 'Courses\n\nCRÈMERIE\n- 6 œufs\n\nÉPICERIE\n- 100 g sucre\n\nPLACARD\n- sel\n')
   assert.equal(shoppingText(groups, new Set(['œufs', 'farine', 'sucre', 'sel'])), 'Courses\n')
 })
+
+test('countable totals are rounded up', () => {
+  const onion = qty => ({ qty, name: 'oignon rouge', plural: 'oignons rouges' })
+  const items = buildShoppingList([{ id: 'a', portions: null }, { id: 'b', portions: null }],
+    new Map([['a', r('a', 'A', [onion(0.2)])], ['b', r('b', 'B', [onion(2)])]]), { 'oignons rouges': 'Fruits et légumes' })
+  assert.equal(items[0].items[0].amounts, '3')
+})

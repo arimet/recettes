@@ -35,3 +35,11 @@ test('parseStep keeps the whole text', () => {
   assert.deepEqual(parseStep('2 à 3 cuillerées à soupe')[0],
     { type: 'qty', qty: 2, qtyMax: 3, unit: 'c. à soupe', text: '2 à 3 cuillerées à soupe' })
 })
+
+test('parseStep review fixes', () => {
+  assert.deepEqual(parseStep('Les frire 1 min 30.')[1], { type: 'timer', minutes: 1.5, label: '1 min 30' })
+  assert.equal(parseStep("Cuire 3/4 d'heure.")[1].minutes, 45)
+  assert.equal(parseStep('1 cuillère à soupe de sucre')[0].unit, 'c. à soupe')
+  assert.deepEqual(parseStep('Ajouter 1 cuillerée de farine')[1], { type: 'qty', qty: 1, qtyMax: null, unit: 'c. à soupe', text: '1 cuillerée' })
+  assert.equal(kinds('x150 g'), 'text')
+})

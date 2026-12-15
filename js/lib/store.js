@@ -18,8 +18,11 @@ export function createStore(storage, now = () => Date.now()) {
 
   let selection = read('selection', Array.isArray, [])
   const portions = read('portions', isObject, {})
-  let checks = new Set(read('checks', Array.isArray, []))
-  let timers = read('timers', Array.isArray, [])
+  const isTimer = t => isObject(t) && typeof t.id === 'string' && Number.isFinite(t.endsAt)
+  const storedChecks = read('checks', v => isObject(v) && Array.isArray(v.keys), null)
+  let checks = new Set(storedChecks && now() - storedChecks.savedAt <= TTL ? storedChecks.keys : [])
+  let timers = read('timers', v => Array.isArray(v) && v.every(isTimer), [])
+  const writeChecks = () => write('checks', { keys: [...checks], savedAt: now() })
   const cooking = new Map()
 
   return {
@@ -33,9 +36,9 @@ export function createStore(storage, now = () => Date.now()) {
       selection = []
       checks = new Set()
       write('selection', selection)
-      write('checks', [])
+      writeChecks()
     },
-    getPortions: id => portions[id] ?? null,
+    getPortions: id => (Number.isFinite(portions[id]) && portions[id] > 0 ? portions[id] : null),
     setPortions(id, n) {
       portions[id] = n
       write('portions', portions)
@@ -58,7 +61,7 @@ export function createStore(storage, now = () => Date.now()) {
     getChecks: () => new Set(checks),
     toggleCheck(key) {
       if (!checks.delete(key)) checks.add(key)
-      write('checks', [...checks])
+      writeChecks()
     },
     getTimers: () => timers,
     setTimers(list) {

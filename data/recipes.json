@@ -664,12 +664,13 @@
           {
             "qty": 100,
             "unit": "g",
-            "name": "biscuits cuillers"
+            "name": "biscuits à la cuiller"
           },
           {
             "qty": 10,
             "unit": "cl",
-            "name": "rhum brun"
+            "name": "rhum",
+            "note": "brun"
           }
         ]
       }
@@ -1264,7 +1265,7 @@
           {
             "qty": 100,
             "unit": "g",
-            "name": "chocolat à cuire"
+            "name": "chocolat pâtissier"
           },
           {
             "qtyText": "une goutte",
@@ -1486,7 +1487,7 @@
         "name": "Décor",
         "items": [
           {
-            "name": "biscuits cuillers"
+            "name": "biscuits à la cuiller"
           },
           {
             "qtyText": "un peu",
@@ -1496,7 +1497,7 @@
           {
             "qty": 125,
             "unit": "g",
-            "name": "chocolat à cuire"
+            "name": "chocolat pâtissier"
           },
           {
             "qty": 50,
@@ -2392,7 +2393,8 @@
           {
             "qty": 20,
             "unit": "cl",
-            "name": "crème fraîche épaisse"
+            "name": "crème fraîche",
+            "note": "épaisse"
           },
           {
             "qty": 125,
@@ -2761,7 +2763,7 @@
           {
             "qty": 30,
             "unit": "g",
-            "name": "fécule"
+            "name": "fécule de pomme de terre"
           },
           {
             "qty": 3,
@@ -2952,7 +2954,7 @@
           {
             "qty": 110,
             "unit": "g",
-            "name": "chocolat noir à cuire"
+            "name": "chocolat pâtissier"
           },
           {
             "qty": 7,
@@ -3018,7 +3020,7 @@
           {
             "qty": 80,
             "unit": "cl",
-            "name": "crème fraîche liquide"
+            "name": "crème liquide"
           },
           {
             "qty": 2,
@@ -3038,7 +3040,7 @@
           {
             "qty": 250,
             "unit": "g",
-            "name": "chocolat noir à cuire"
+            "name": "chocolat pâtissier"
           }
         ]
       }
@@ -3319,7 +3321,7 @@
           {
             "qty": 20,
             "unit": "cl",
-            "name": "crème fraîche liquide"
+            "name": "crème liquide"
           },
           {
             "qty": 1,
@@ -3678,7 +3680,8 @@
           {
             "qty": 0.5,
             "unit": "l",
-            "name": "huile de friture"
+            "name": "huile",
+            "note": "pour la friture"
           }
         ]
       }

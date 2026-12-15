@@ -1,15 +1,29 @@
-// Stale-while-revalidate: answer from the cache, refresh it in the background.
-// New recipes therefore show on the second visit after a publish.
-const CACHE = 'recettes-v1'
+// The whole app is cached on the first visit, so the kitchen never needs the network.
+// Later visits answer from the cache and refresh it in the background.
+const CACHE = 'recettes-v2'
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/print.css',
+  'data/recipes.json', 'data/aisles.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png',
+  'js/app.js', 'js/timers.js', 'js/lib/html.js', 'js/lib/quantity.js', 'js/lib/route.js', 'js/lib/search.js',
+  'js/lib/shopping.js', 'js/lib/steps.js', 'js/lib/store.js', 'js/lib/time.js', 'js/lib/validate.js',
+  'js/lib/vocabulary.js', 'js/views/home.js', 'js/views/print.js', 'js/views/recipe.js', 'js/views/shopping.js']
 
-self.addEventListener('install', () => self.skipWaiting())
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()))
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE)
+    .then(cache => cache.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()))
+})
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()))
+})
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return
   e.respondWith(caches.open(CACHE).then(async cache => {
-    const cached = await cache.match(e.request)
-    const network = fetch(e.request).then(res => {
+    const cached = await cache.match(e.request, { ignoreSearch: true })
+    const network = fetch(e.request, { cache: 'no-cache' }).then(res => {
       if (res.ok) cache.put(e.request, res.clone())
       return res
     }).catch(() => cached ?? Response.error())

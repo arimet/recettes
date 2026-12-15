@@ -40,4 +40,5 @@ async function start() {
 }
 start()
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {})
+// Not on localhost: a cached copy would hide the edit being checked.
+if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {})

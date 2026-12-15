@@ -65,6 +65,8 @@ function tick() {
       <span class="grow">${esc(t.recipeTitle)} · ${esc(t.label)}</span>
       <b data-left="${t.id}">${left(t)}</b>
       <button data-stop="${t.id}" aria-label="Arrêter le minuteur">✕</button></div>`).join('')
+    // Keep the page's last buttons reachable above the tray.
+    document.body.style.paddingBottom = timers.length ? `calc(${120 + tray.offsetHeight}px + env(safe-area-inset-bottom))` : ''
   } else {
     for (const t of timers) tray.querySelector(`[data-left="${t.id}"]`).textContent = left(t)
   }

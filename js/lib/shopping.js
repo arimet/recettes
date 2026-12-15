@@ -52,7 +52,7 @@ export function buildShoppingList(selection, byId, aisles) {
     const parts = []
     if (e.mass) parts.push(amount(e.mass, 'g'))
     if (e.vol) parts.push(e.volCl ? amount({ ...e.vol, lo: e.vol.lo / 10, hi: e.vol.hi / 10 }, 'cl') : amount(e.vol, 'ml'))
-    if (e.count) parts.push(amount(e.count, null))
+    if (e.count) parts.push(amount({ ...e.count, lo: Math.ceil(e.count.lo - 1e-9), hi: Math.ceil(e.count.hi - 1e-9) }, null))
     for (const [unit, b] of e.units) parts.push(amount(b, unit))
     parts.push(...e.texts)
     const plural = e.plural && ((e.count && e.count.lo > 1) || e.mass || e.vol)
