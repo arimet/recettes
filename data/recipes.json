@@ -1,0 +1,143 @@
+[
+  {
+    "id": "quiche-lorraine", "title": "Quiche lorraine", "category": "plat", "carnet": true,
+    "portions": { "count": 6, "unit": "personnes" },
+    "times": [{ "label": "Pâte", "min": 10 }, { "label": "Repos", "min": 20 }, { "label": "Dressage", "min": 10 }, { "label": "Cuisson", "min": 25 }],
+    "source": "Carnet",
+    "sections": [{ "items": [
+      { "qty": 1, "name": "pâte brisée", "plural": "pâtes brisées", "recipe": "pate-brisee" },
+      { "qty": 100, "unit": "g", "name": "lard maigre fumé", "note": "ou jambon sec" },
+      { "qty": 2, "name": "œuf", "plural": "œufs" },
+      { "qty": 3, "unit": "dl", "name": "lait", "note": "cru si possible" }
+    ]}],
+    "steps": [
+      "Faire une pâte brisée. La laisser reposer environ 20 min.",
+      "Prendre du lard maigre, fumé ou non, ou du bon jambon sec. Le couper en tranches, puis en petits morceaux.",
+      "Casser les œufs, les battre à la fourchette. Y ajouter le lait, froid et cru si possible.",
+      "Foncer la tourtière. Mettre les morceaux de lard ou de jambon sur la pâte. Y verser le mélange d'œufs et de lait.",
+      "Porter avec précaution dans le four chaud. Cuire environ 25 min.",
+      "Retirer du four lorsque la quiche est bien dorée, soufflée et cuite dessous. Servir de suite, bien chaud."
+    ],
+    "notes": ["Ne pas saler ni poivrer les œufs si le lard est très assaisonné."]
+  },
+  {
+    "id": "tarte-aux-pommes-flambee", "title": "Tarte aux pommes flambée", "category": "dessert", "carnet": true,
+    "portions": { "count": 6, "unit": "personnes" },
+    "times": [{ "label": "Préparation", "min": 30 }, { "label": "Cuisson", "min": 35 }],
+    "source": "Carte imprimée",
+    "sections": [
+      { "name": "Pâte", "items": [
+        { "qty": 150, "unit": "g", "name": "farine" },
+        { "qty": 75, "unit": "g", "name": "beurre", "note": "+ un peu pour le moule" },
+        { "qty": 1, "unit": "pincée", "name": "sel" },
+        { "qty": 0.3333, "unit": "verre", "name": "eau" }
+      ]},
+      { "name": "Garniture", "items": [
+        { "qty": 750, "unit": "g", "name": "pommes" },
+        { "qty": 150, "unit": "g", "name": "sucre" },
+        { "qty": 2, "unit": "c. à soupe", "name": "sucre", "note": "pour saupoudrer" },
+        { "qty": 50, "unit": "g", "name": "beurre", "note": "ou margarine" },
+        { "qty": 0.5, "unit": "c. à café", "name": "cannelle" },
+        { "qty": 1, "unit": "pincée", "name": "cannelle" },
+        { "qty": 1, "unit": "c. à soupe", "name": "rhum" },
+        { "qty": 0.5, "unit": "verre", "name": "eau" }
+      ]},
+      { "name": "Pour flamber", "items": [
+        { "qty": 1, "unit": "dl", "name": "rhum" }
+      ]}
+    ],
+    "steps": [
+      "Faire chauffer le four à température moyenne.",
+      "Dans une terrine, mélanger la farine, le sel, le beurre et l'eau. Pétrir.",
+      "Étaler la pâte au rouleau et en garnir un moule à tarte beurré. Piquer le fond à la fourchette et cuire 20 min au four.",
+      "Éplucher les pommes, retirer le cœur et les pépins, les couper en huit. Les faire dorer dans le beurre chaud sans les écraser.",
+      "Ajouter 150 g de sucre, 1 pincée de cannelle, le 1/2 verre d'eau et la cuillerée de rhum. Couvrir et laisser cuire doucement 10 à 15 min.",
+      "Disposer les pommes sur le fond de tarte cuit. Saupoudrer du reste de sucre et de la 1/2 cuillerée à café de cannelle. Garder au chaud.",
+      "Au moment de servir, faire tiédir le rhum dans une petite casserole, le verser sur les pommes et l'enflammer."
+    ],
+    "notes": ["La carte n'indique pas le nombre de personnes : 6 est une estimation."]
+  },
+  {
+    "id": "pate-brisee", "title": "Pâte brisée", "category": "base",
+    "portions": { "count": 1, "unit": "tartes" },
+    "times": [{ "label": "Repos", "min": 20 }],
+    "source": "Reconstituée d'après le carnet",
+    "sections": [{ "items": [
+      { "qty": 200, "unit": "g", "name": "farine" },
+      { "qty": 100, "unit": "g", "name": "beurre", "note": "ou margarine, + un peu pour le moule" },
+      { "qty": 1, "unit": "pincée", "name": "sel" },
+      { "qty": 0.3333, "unit": "verre", "name": "eau", "note": "environ 6 cl" }
+    ]}],
+    "steps": [
+      "Dans une terrine, mélanger la farine, le sel, le beurre et l'eau. Pétrir.",
+      "Laisser reposer la pâte environ 20 min.",
+      "L'étaler au rouleau et foncer une tourtière beurrée."
+    ],
+    "notes": [
+      "Le carnet n'a pas de fiche pour la pâte brisée : cette recette est reconstituée à partir des proportions qu'il utilise ailleurs (deux fois plus de farine que de beurre) et de ses étapes.",
+      "Une tarte pour 6 personnes. La quantité d'eau, environ 6 cl, est une estimation."
+    ]
+  },
+  {
+    "id": "ramen", "title": "Ramen", "category": "plat",
+    "portions": { "count": 2, "unit": "gros bols" },
+    "times": [{ "label": "Bouillon", "min": 180 }],
+    "source": "Document de la famille",
+    "sections": [
+      { "name": "Œufs mollets marinés", "items": [
+        { "qty": 2, "name": "œuf", "plural": "œufs", "note": "frais" },
+        { "qty": 2, "unit": "c. à soupe", "name": "sauce soja" },
+        { "qty": 2, "unit": "c. à soupe", "name": "mirin" },
+        { "qty": 1, "unit": "c. à café", "name": "dashi en poudre" },
+        { "qty": 100, "unit": "ml", "name": "eau" }
+      ]},
+      { "name": "Bouillon de poulet", "items": [
+        { "qty": 2, "name": "carcasse de poulet", "plural": "carcasses de poulet" },
+        { "qty": 1, "name": "oignon", "plural": "oignons" },
+        { "qty": 3, "unit": "gousse", "name": "ail" },
+        { "qty": 1, "name": "poireau", "plural": "poireaux" },
+        { "qty": 2, "unit": "l", "name": "eau", "note": "environ, il faut couvrir le poulet" },
+        { "qtyText": "un peu", "name": "huile" },
+        { "name": "sel" },
+        { "name": "poivre" }
+      ]},
+      { "name": "Bouillon final", "items": [
+        { "qty": 900, "unit": "ml", "name": "bouillon de poulet", "made": true },
+        { "qty": 300, "unit": "ml", "name": "lait de soja" },
+        { "qty": 2, "unit": "c. à soupe", "name": "sauce soja" },
+        { "qty": 1, "unit": "gousse", "name": "ail", "note": "hachée" },
+        { "qty": 2, "unit": "cm", "name": "gingembre frais", "note": "haché" }
+      ]},
+      { "name": "Viande", "items": [
+        { "qty": 250, "unit": "g", "name": "porc" },
+        { "qty": 2, "unit": "c. à soupe", "name": "saké" },
+        { "qty": 2, "unit": "c. à soupe", "name": "sauce soja" },
+        { "qty": 1, "unit": "c. à soupe", "name": "miel" },
+        { "qty": 1, "unit": "c. à café", "name": "sauce d'huître" },
+        { "qty": 1, "unit": "gousse", "name": "ail", "note": "pressée" },
+        { "qtyText": "un peu", "name": "huile" }
+      ]},
+      { "name": "Garniture", "items": [
+        { "qty": 200, "unit": "g", "name": "nouilles de blé fraîches" },
+        { "name": "pousses de soja", "note": "ou de bambou" },
+        { "name": "cébettes", "note": "le vert, ou de la ciboulette" }
+      ]}
+    ],
+    "steps": [
+      "Œufs (2 jours avant) : cuire les œufs 6 min et les plonger aussitôt dans beaucoup d'eau froide.",
+      "Faire cuire la sauce soja, le mirin, le dashi et l'eau dans une casserole, puis laisser refroidir.",
+      "Écaler les œufs et les mettre dans un sac de congélation avec la sauce. Laisser 2 jours au réfrigérateur.",
+      "Bouillon (la veille) : dans une casserole, faire revenir les carcasses 5 à 10 min avec un peu d'huile.",
+      "Couvrir d'eau, ajouter l'oignon, l'ail et le poireau. Cuire 30 à 45 min, puis retirer l'oignon et le poireau.",
+      "Laisser réduire 2 h à feu moyen. Filtrer pour ne garder que le bouillon et le mettre 24 h au réfrigérateur.",
+      "Le lendemain, retirer la pellicule de gras jaune sur le dessus.",
+      "Bouillon final : mettre tous ses ingrédients dans une casserole et porter doucement à ébullition.",
+      "Viande : porter à peine à ébullition le saké, la sauce soja, le miel, la sauce d'huître et l'ail.",
+      "Faire griller le porc sur toutes ses faces dans une poêle avec un peu d'huile. Le couper en tranches assez fines.",
+      "Chauffer la sauce dans une poêle et y finir la cuisson des tranches.",
+      "Cuire les nouilles, les mettre dans les bols et couvrir de bouillon.",
+      "Ajouter les œufs coupés en deux et la viande. Garnir de pousses de soja ou de bambou et de vert de cébette."
+    ],
+    "notes": ["À commencer 2 jours avant : les œufs marinent 2 jours et le bouillon passe 24 h au réfrigérateur."]
+  }
+]
