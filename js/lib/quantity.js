@@ -1,10 +1,10 @@
 export const UNITS = ['g', 'kg', 'ml', 'cl', 'dl', 'l', 'c. à soupe', 'c. à café', 'pincée', 'gousse',
-  'botte', 'bouquet', 'branche', 'boîte', 'sachet', 'barquette', 'verre', 'tranche', 'feuille', 'cm']
+  'botte', 'bouquet', 'branche', 'boîte', 'sachet', 'barquette', 'verre', 'tranche', 'feuille', 'tasse', 'cm']
 
 const MASS = { g: 1, kg: 1000 }
 const VOLUME = { ml: 1, cl: 10, dl: 100, l: 1000 }
 const WORDS = new Set(['pincée', 'gousse', 'botte', 'bouquet', 'branche', 'boîte', 'sachet', 'barquette',
-  'verre', 'tranche', 'feuille'])
+  'verre', 'tranche', 'feuille', 'tasse'])
 const FRACTIONS = [[0.25, '¼'], [0.5, '½'], [0.75, '¾'], [1 / 3, '⅓'], [2 / 3, '⅔']]
 
 const half = n => Math.max(0.5, Math.round(n * 2) / 2)

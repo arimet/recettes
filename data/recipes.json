@@ -1,15 +1,61 @@
 [
   {
-    "id": "quiche-lorraine", "title": "Quiche lorraine", "category": "plat", "carnet": true,
-    "portions": { "count": 6, "unit": "personnes" },
-    "times": [{ "label": "Pâte", "min": 10 }, { "label": "Repos", "min": 20 }, { "label": "Dressage", "min": 10 }, { "label": "Cuisson", "min": 25 }],
+    "id": "quiche-lorraine",
+    "title": "Quiche lorraine",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Pâte",
+        "min": 10
+      },
+      {
+        "label": "Repos",
+        "min": 20
+      },
+      {
+        "label": "Dressage",
+        "min": 10
+      },
+      {
+        "label": "Cuisson",
+        "min": 25
+      }
+    ],
     "source": "Carnet",
-    "sections": [{ "items": [
-      { "qty": 1, "name": "pâte brisée", "plural": "pâtes brisées", "recipe": "pate-brisee" },
-      { "qty": 100, "unit": "g", "name": "lard maigre fumé", "note": "ou jambon sec" },
-      { "qty": 2, "name": "œuf", "plural": "œufs" },
-      { "qty": 3, "unit": "dl", "name": "lait", "note": "cru si possible" }
-    ]}],
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "name": "pâte brisée",
+            "plural": "pâtes brisées",
+            "recipe": "pate-brisee"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "lard maigre fumé",
+            "note": "ou jambon sec"
+          },
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 3,
+            "unit": "dl",
+            "name": "lait",
+            "note": "cru si possible"
+          }
+        ]
+      }
+    ],
     "steps": [
       "Faire une pâte brisée. La laisser reposer environ 20 min.",
       "Prendre du lard maigre, fumé ou non, ou du bon jambon sec. Le couper en tranches, puis en petits morceaux.",
@@ -18,33 +64,114 @@
       "Porter avec précaution dans le four chaud. Cuire environ 25 min.",
       "Retirer du four lorsque la quiche est bien dorée, soufflée et cuite dessous. Servir de suite, bien chaud."
     ],
-    "notes": ["Ne pas saler ni poivrer les œufs si le lard est très assaisonné."]
+    "notes": [
+      "Ne pas saler ni poivrer les œufs si le lard est très assaisonné."
+    ]
   },
   {
-    "id": "tarte-aux-pommes-flambee", "title": "Tarte aux pommes flambée", "category": "dessert", "carnet": true,
-    "portions": { "count": 6, "unit": "personnes" },
-    "times": [{ "label": "Préparation", "min": 30 }, { "label": "Cuisson", "min": 35 }],
+    "id": "tarte-aux-pommes-flambee",
+    "title": "Tarte aux pommes flambée",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 30
+      },
+      {
+        "label": "Cuisson",
+        "min": 35
+      }
+    ],
     "source": "Carte imprimée",
     "sections": [
-      { "name": "Pâte", "items": [
-        { "qty": 150, "unit": "g", "name": "farine" },
-        { "qty": 75, "unit": "g", "name": "beurre", "note": "+ un peu pour le moule" },
-        { "qty": 1, "unit": "pincée", "name": "sel" },
-        { "qty": 0.3333, "unit": "verre", "name": "eau" }
-      ]},
-      { "name": "Garniture", "items": [
-        { "qty": 750, "unit": "g", "name": "pommes" },
-        { "qty": 150, "unit": "g", "name": "sucre" },
-        { "qty": 2, "unit": "c. à soupe", "name": "sucre", "note": "pour saupoudrer" },
-        { "qty": 50, "unit": "g", "name": "beurre", "note": "ou margarine" },
-        { "qty": 0.5, "unit": "c. à café", "name": "cannelle" },
-        { "qty": 1, "unit": "pincée", "name": "cannelle" },
-        { "qty": 1, "unit": "c. à soupe", "name": "rhum" },
-        { "qty": 0.5, "unit": "verre", "name": "eau" }
-      ]},
-      { "name": "Pour flamber", "items": [
-        { "qty": 1, "unit": "dl", "name": "rhum" }
-      ]}
+      {
+        "name": "Pâte",
+        "items": [
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 75,
+            "unit": "g",
+            "name": "beurre",
+            "note": "+ un peu pour le moule"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel"
+          },
+          {
+            "qty": 0.3333,
+            "unit": "verre",
+            "name": "eau"
+          }
+        ]
+      },
+      {
+        "name": "Garniture",
+        "items": [
+          {
+            "qty": 750,
+            "unit": "g",
+            "name": "pommes"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "sucre",
+            "note": "pour saupoudrer"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "beurre",
+            "note": "ou margarine"
+          },
+          {
+            "qty": 0.5,
+            "unit": "c. à café",
+            "name": "cannelle"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "cannelle"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "rhum"
+          },
+          {
+            "qty": 0.5,
+            "unit": "verre",
+            "name": "eau"
+          }
+        ]
+      },
+      {
+        "name": "Pour flamber",
+        "items": [
+          {
+            "qty": 1,
+            "unit": "dl",
+            "name": "rhum"
+          }
+        ]
+      }
     ],
     "steps": [
       "Faire chauffer le four à température moyenne.",
@@ -55,19 +182,53 @@
       "Disposer les pommes sur le fond de tarte cuit. Saupoudrer du reste de sucre et de la 1/2 cuillerée à café de cannelle. Garder au chaud.",
       "Au moment de servir, faire tiédir le rhum dans une petite casserole, le verser sur les pommes et l'enflammer."
     ],
-    "notes": ["La carte n'indique pas le nombre de personnes : 6 est une estimation."]
+    "notes": [
+      "La carte n'indique pas le nombre de personnes : 6 est une estimation."
+    ]
   },
   {
-    "id": "pate-brisee", "title": "Pâte brisée", "category": "base",
-    "portions": { "count": 1, "unit": "tartes" },
-    "times": [{ "label": "Repos", "min": 20 }],
+    "id": "pate-brisee",
+    "title": "Pâte brisée",
+    "category": "base",
+    "portions": {
+      "count": 1,
+      "unit": "tartes"
+    },
+    "times": [
+      {
+        "label": "Repos",
+        "min": 20
+      }
+    ],
     "source": "Reconstituée d'après le carnet",
-    "sections": [{ "items": [
-      { "qty": 200, "unit": "g", "name": "farine" },
-      { "qty": 100, "unit": "g", "name": "beurre", "note": "ou margarine, + un peu pour le moule" },
-      { "qty": 1, "unit": "pincée", "name": "sel" },
-      { "qty": 0.3333, "unit": "verre", "name": "eau", "note": "environ 6 cl" }
-    ]}],
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "beurre",
+            "note": "ou margarine, + un peu pour le moule"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel"
+          },
+          {
+            "qty": 0.3333,
+            "unit": "verre",
+            "name": "eau",
+            "note": "environ 6 cl"
+          }
+        ]
+      }
+    ],
     "steps": [
       "Dans une terrine, mélanger la farine, le sel, le beurre et l'eau. Pétrir.",
       "Laisser reposer la pâte environ 20 min.",
@@ -79,49 +240,184 @@
     ]
   },
   {
-    "id": "ramen", "title": "Ramen", "category": "plat",
-    "portions": { "count": 2, "unit": "gros bols" },
-    "times": [{ "label": "Bouillon", "min": 180 }],
+    "id": "ramen",
+    "title": "Ramen",
+    "category": "plat",
+    "portions": {
+      "count": 2,
+      "unit": "gros bols"
+    },
+    "times": [
+      {
+        "label": "Bouillon",
+        "min": 180
+      }
+    ],
     "source": "Document de la famille",
     "sections": [
-      { "name": "Œufs mollets marinés", "items": [
-        { "qty": 2, "name": "œuf", "plural": "œufs", "note": "frais" },
-        { "qty": 2, "unit": "c. à soupe", "name": "sauce soja" },
-        { "qty": 2, "unit": "c. à soupe", "name": "mirin" },
-        { "qty": 1, "unit": "c. à café", "name": "dashi en poudre" },
-        { "qty": 100, "unit": "ml", "name": "eau" }
-      ]},
-      { "name": "Bouillon de poulet", "items": [
-        { "qty": 2, "name": "carcasse de poulet", "plural": "carcasses de poulet" },
-        { "qty": 1, "name": "oignon", "plural": "oignons" },
-        { "qty": 3, "unit": "gousse", "name": "ail" },
-        { "qty": 1, "name": "poireau", "plural": "poireaux" },
-        { "qty": 2, "unit": "l", "name": "eau", "note": "environ, il faut couvrir le poulet" },
-        { "qtyText": "un peu", "name": "huile" },
-        { "name": "sel" },
-        { "name": "poivre" }
-      ]},
-      { "name": "Bouillon final", "items": [
-        { "qty": 900, "unit": "ml", "name": "bouillon de poulet", "made": true },
-        { "qty": 300, "unit": "ml", "name": "lait de soja" },
-        { "qty": 2, "unit": "c. à soupe", "name": "sauce soja" },
-        { "qty": 1, "unit": "gousse", "name": "ail", "note": "hachée" },
-        { "qty": 2, "unit": "cm", "name": "gingembre frais", "note": "haché" }
-      ]},
-      { "name": "Viande", "items": [
-        { "qty": 250, "unit": "g", "name": "porc" },
-        { "qty": 2, "unit": "c. à soupe", "name": "saké" },
-        { "qty": 2, "unit": "c. à soupe", "name": "sauce soja" },
-        { "qty": 1, "unit": "c. à soupe", "name": "miel" },
-        { "qty": 1, "unit": "c. à café", "name": "sauce d'huître" },
-        { "qty": 1, "unit": "gousse", "name": "ail", "note": "pressée" },
-        { "qtyText": "un peu", "name": "huile" }
-      ]},
-      { "name": "Garniture", "items": [
-        { "qty": 200, "unit": "g", "name": "nouilles de blé fraîches" },
-        { "name": "pousses de soja", "note": "ou de bambou" },
-        { "name": "cébettes", "note": "le vert, ou de la ciboulette" }
-      ]}
+      {
+        "name": "Œufs mollets marinés",
+        "items": [
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "frais"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "sauce soja"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "mirin"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "dashi en poudre"
+          },
+          {
+            "qty": 100,
+            "unit": "ml",
+            "name": "eau"
+          }
+        ]
+      },
+      {
+        "name": "Bouillon de poulet",
+        "items": [
+          {
+            "qty": 2,
+            "name": "carcasse de poulet",
+            "plural": "carcasses de poulet"
+          },
+          {
+            "qty": 1,
+            "name": "oignon",
+            "plural": "oignons"
+          },
+          {
+            "qty": 3,
+            "unit": "gousse",
+            "name": "ail"
+          },
+          {
+            "qty": 1,
+            "name": "poireau",
+            "plural": "poireaux"
+          },
+          {
+            "qty": 2,
+            "unit": "l",
+            "name": "eau",
+            "note": "environ, il faut couvrir le poulet"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "huile"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      },
+      {
+        "name": "Bouillon final",
+        "items": [
+          {
+            "qty": 900,
+            "unit": "ml",
+            "name": "bouillon de poulet",
+            "made": true
+          },
+          {
+            "qty": 300,
+            "unit": "ml",
+            "name": "lait de soja"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "sauce soja"
+          },
+          {
+            "qty": 1,
+            "unit": "gousse",
+            "name": "ail",
+            "note": "hachée"
+          },
+          {
+            "qty": 2,
+            "unit": "cm",
+            "name": "gingembre frais",
+            "note": "haché"
+          }
+        ]
+      },
+      {
+        "name": "Viande",
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "porc"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "saké"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "sauce soja"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "miel"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "sauce d'huître"
+          },
+          {
+            "qty": 1,
+            "unit": "gousse",
+            "name": "ail",
+            "note": "pressée"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "huile"
+          }
+        ]
+      },
+      {
+        "name": "Garniture",
+        "items": [
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "nouilles de blé fraîches"
+          },
+          {
+            "name": "pousses de soja",
+            "note": "ou de bambou"
+          },
+          {
+            "name": "cébettes",
+            "note": "le vert, ou de la ciboulette"
+          }
+        ]
+      }
     ],
     "steps": [
       "Œufs (2 jours avant) : cuire les œufs 6 min et les plonger aussitôt dans beaucoup d'eau froide.",
@@ -138,6 +434,4304 @@
       "Cuire les nouilles, les mettre dans les bols et couvrir de bouillon.",
       "Ajouter les œufs coupés en deux et la viande. Garnir de pousses de soja ou de bambou et de vert de cébette."
     ],
-    "notes": ["À commencer 2 jours avant : les œufs marinent 2 jours et le bouillon passe 24 h au réfrigérateur."]
+    "notes": [
+      "À commencer 2 jours avant : les œufs marinent 2 jours et le bouillon passe 24 h au réfrigérateur."
+    ]
+  },
+  {
+    "id": "gateau-au-chocolat",
+    "title": "Gâteau au chocolat",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 40
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 175,
+            "unit": "g",
+            "name": "chocolat"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "beurre",
+            "note": "+ un peu pour le moule"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 4,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire fondre le chocolat au bain-marie.",
+      "Dès que le chocolat est ramolli, ajouter le beurre. Bien mélanger.",
+      "Ajouter le sucre, la farine cuillère par cuillère, puis les jaunes d'œufs.",
+      "Monter les blancs en neige avec le sel. Les incorporer délicatement à la pâte.",
+      "Verser dans un moule beurré. Four thermostat 6, 40 min.",
+      "Démouler légèrement tiède."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de personnes : 6 est une estimation.",
+      "Le carnet indique thermostat 6 : 180 °C est une conversion."
+    ]
+  },
+  {
+    "id": "gateau-au-citron",
+    "title": "Gâteau au citron",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 8,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 90
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "name": "Gâteau",
+        "items": [
+          {
+            "qty": 2,
+            "name": "citron",
+            "plural": "citrons",
+            "note": "le zeste"
+          },
+          {
+            "qty": 175,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 225,
+            "unit": "g",
+            "name": "beurre",
+            "note": "ramolli"
+          },
+          {
+            "qty": 4,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 225,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "levure chimique"
+          },
+          {
+            "qty": 0.25,
+            "unit": "c. à café",
+            "name": "sel"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "zeste de citron",
+            "note": "pour décorer",
+            "made": true
+          }
+        ]
+      },
+      {
+        "name": "Sirop",
+        "items": [
+          {
+            "qty": 1,
+            "name": "citron",
+            "plural": "citrons",
+            "note": "le jus"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "sucre",
+            "note": "pour saupoudrer"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Mélanger le zeste et le sucre.",
+      "Ajouter le beurre ramolli et les œufs entiers. Bien mélanger.",
+      "Tamiser la farine avec la levure et le sel. L'incorporer au mélange en 3 fois.",
+      "Verser dans un moule tapissé de papier sulfurisé. Cuire 1 h 30 à 160 °C.",
+      "Sirop : faire chauffer doucement le jus de citron et le sucre (laisser dissoudre).",
+      "Faire des entailles sur le gâteau. Verser le sirop dessus.",
+      "Saupoudrer de zeste et d'1 cuillère à soupe de sucre. Laisser refroidir."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de personnes : 8 est une estimation."
+    ]
+  },
+  {
+    "id": "charlotte-au-chocolat",
+    "title": "Charlotte au chocolat",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 60
+      },
+      {
+        "label": "Réfrigération",
+        "min": 1440
+      }
+    ],
+    "source": "Carte imprimée",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "chocolat noir amer"
+          },
+          {
+            "qty": 6,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "jaunes seulement"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "sucre",
+            "note": "en poudre"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "beurre",
+            "note": "mou, + 1 noix pour le moule"
+          },
+          {
+            "qty": 30,
+            "unit": "cl",
+            "name": "crème fraîche"
+          },
+          {
+            "qty": 30,
+            "unit": "g",
+            "name": "sucre glace"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "biscuits cuillers"
+          },
+          {
+            "qty": 10,
+            "unit": "cl",
+            "name": "rhum brun"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire fondre doucement au bain-marie le chocolat en morceaux avec 1 cuillère à soupe du beurre. Remuer jusqu'à obtenir une pâte lisse (ajouter 1 ou 2 cuillères d'eau si elle est trop épaisse). Retirer du feu.",
+      "Battre les jaunes d'œufs avec le sucre jusqu'à ce qu'ils blanchissent.",
+      "Fouetter la crème très froide en chantilly légère, ajouter le sucre glace à la fin.",
+      "Travailler le reste du beurre en pommade et le mélanger au chocolat fondu en fouettant vivement.",
+      "Imbiber les biscuits de rhum au pinceau. En tapisser les parois d'un moule à charlotte légèrement beurré.",
+      "Dans une grande terrine, mélanger le chocolat avec les jaunes sucrés, puis incorporer la chantilly en soulevant délicatement.",
+      "Verser doucement dans le moule, couvrir de biscuits et mettre au réfrigérateur jusqu'au lendemain."
+    ],
+    "notes": [
+      "La carte indique 100 g de biscuits cuillers, ce qui paraît peu pour tapisser le moule."
+    ]
+  },
+  {
+    "id": "gaufres",
+    "title": "Gaufres",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 30,
+      "unit": "gaufres"
+    },
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "unit": "kg",
+            "name": "farine"
+          },
+          {
+            "qty": 3,
+            "unit": "pincée",
+            "name": "sel"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "sucre",
+            "note": "en poudre"
+          },
+          {
+            "qty": 0.5,
+            "unit": "l",
+            "name": "eau"
+          },
+          {
+            "qty": 0.5,
+            "unit": "l",
+            "name": "lait"
+          },
+          {
+            "qty": 1,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "beurre",
+            "note": "fondu"
+          },
+          {
+            "qty": 1,
+            "unit": "sachet",
+            "name": "sucre vanillé"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Dans un récipient, mettre la farine, le sel, le sucre, l'eau, le lait, l'œuf, le beurre fondu et le sucre vanillé.",
+      "Battre cette pâte pendant 10 min."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de gaufres : environ 30 est une estimation.",
+      "Le carnet s'arrête après le battage de la pâte : il ne parle ni de levure, ni de repos, ni de cuisson."
+    ]
+  },
+  {
+    "id": "allumettes-au-chocolat",
+    "title": "Allumettes au chocolat",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 20,
+      "unit": "confiseries"
+    },
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "oranges confites",
+            "note": "les écorces"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "chocolat de couverture",
+            "note": "ou, à défaut, 125 g de chocolat fondant et 25 g de beurre"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "beurre",
+            "note": "pour la feuille d'aluminium"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Couper les écorces confites en bâtonnets réguliers de 1/2 cm de large sur 5 à 6 cm de long.",
+      "Poser ces languettes sur une grille et laisser reposer au frais pendant une nuit.",
+      "Râper le chocolat. Le faire fondre au bain-marie en évitant au maximum de le faire chauffer.",
+      "S'il s'agit de chocolat ordinaire et non de chocolat de couverture (un chocolat spécial pour confiserie), ajouter le beurre cru lorsque le chocolat est fondu. Mélanger pour obtenir une pâte absolument lisse et brillante.",
+      "Plonger les écorces d'orange dans le chocolat. Les retirer avec une fourchette.",
+      "Les poser au fur et à mesure sur une feuille d'aluminium beurrée.",
+      "Laisser refroidir et durcir complètement avant de décoller les bonbons."
+    ]
+  },
+  {
+    "id": "tarte-au-fromage",
+    "title": "Tarte au fromage",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 25
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "margarine"
+          },
+          {
+            "qty": 10,
+            "unit": "g",
+            "name": "eau"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel"
+          },
+          {
+            "qty": 0.125,
+            "unit": "l",
+            "name": "lait"
+          },
+          {
+            "qty": 60,
+            "unit": "g",
+            "name": "gruyère"
+          },
+          {
+            "qty": 60,
+            "unit": "g",
+            "name": "crème"
+          },
+          {
+            "qty": 1.5,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Préparer une pâte brisée et en foncer une tourtière beurrée.",
+      "Battre les œufs en omelette.",
+      "Ajouter le lait, la crème et le gruyère râpé. Assaisonner de sel et de poivre.",
+      "Verser cette crème sur la pâte et cuire à four chaud 25 à 30 min."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de personnes : 4 est une estimation, pour une petite tarte de 100 g de farine.",
+      "La quantité d'eau est difficile à lire : le carnet semble indiquer 10 g.",
+      "Le carnet indique 1/8 de litre de lait (12,5 cl), mais on peut aussi lire 1/4 de litre."
+    ]
+  },
+  {
+    "id": "flamiche-aux-poireaux",
+    "title": "Flamiche aux poireaux",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 30
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "name": "Garniture",
+        "items": [
+          {
+            "qty": 1,
+            "unit": "kg",
+            "name": "poireaux"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "margarine"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "crème fraîche"
+          },
+          {
+            "qty": 1,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      },
+      {
+        "name": "Pâte",
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "margarine"
+          },
+          {
+            "name": "eau"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "lait",
+            "note": "pour dorer"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Éplucher et laver les poireaux. Les couper en rondelles et les faire cuire doucement 20 min avec 50 g de margarine, dans une casserole couverte.",
+      "Faire une pâte brisée. Foncer la tourtière. Disposer dessus les poireaux.",
+      "Étaler en rond le reste de la pâte, mouiller le pourtour et la poser sur la tourtière. Souder les 2 épaisseurs de pâte.",
+      "Cuire à four chaud, thermostat 6/7, 30 à 40 min.",
+      "10 min avant la fin de la cuisson, ajouter par le trou du milieu l'œuf battu et la crème fraîche."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de personnes : 6 est une estimation."
+    ]
+  },
+  {
+    "id": "tarte-aux-pommes",
+    "title": "Tarte aux pommes",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 25
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "name": "Compote",
+        "items": [
+          {
+            "qty": 1,
+            "unit": "kg",
+            "name": "pommes"
+          },
+          {
+            "qty": 1,
+            "unit": "verre",
+            "name": "eau"
+          },
+          {
+            "qty": 75,
+            "unit": "g",
+            "name": "sucre"
+          }
+        ]
+      },
+      {
+        "name": "Garniture",
+        "items": [
+          {
+            "qty": 1,
+            "name": "pâte brisée",
+            "plural": "pâtes brisées",
+            "recipe": "pate-brisee"
+          },
+          {
+            "qty": 3,
+            "name": "pomme",
+            "plural": "pommes",
+            "note": "belles"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "gelée de pommes",
+            "note": "ou de coings"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire une compote de pommes.",
+      "Pendant la cuisson, faire la pâte brisée. La laisser reposer 20 min.",
+      "Pendant le repos de la pâte, passer la compote et la faire refroidir.",
+      "Éplucher les 3 pommes réservées et les couper en tranches très minces et régulières.",
+      "Foncer la tourtière. Mettre la compote refroidie sur la pâte.",
+      "Disposer les tranches de pommes crues sur la compote pour former une rosace.",
+      "Faire cuire à four chaud environ 25 min.",
+      "Démouler sur une grille. Glacer au pinceau avec la gelée de pommes ou de coings."
+    ],
+    "notes": [
+      "La pâte brisée n'est pas dans la liste des ingrédients du carnet, mais les étapes l'utilisent."
+    ]
+  },
+  {
+    "id": "biscuit-roule",
+    "title": "Biscuit roulé",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 15
+      },
+      {
+        "label": "Cuisson",
+        "min": 8
+      },
+      {
+        "label": "Roulage",
+        "min": 5
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 75,
+            "unit": "g",
+            "name": "sucre",
+            "note": "+ un peu pour le papier"
+          },
+          {
+            "qty": 75,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 25,
+            "unit": "g",
+            "name": "beurre",
+            "note": "+ un peu pour le moule et le papier"
+          },
+          {
+            "name": "vanille",
+            "note": "de préférence, ou un autre parfum"
+          },
+          {
+            "name": "confiture"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Chauffer le four et beurrer le couvercle servant de moule.",
+      "Casser les œufs : les jaunes dans la terrine, les blancs dans le bol.",
+      "Ajouter le sucre aux jaunes. Travailler jusqu'à ce que la pâte fasse le ruban. Parfumer, à la vanille de préférence.",
+      "Battre les blancs en neige ferme. Faire fondre le beurre.",
+      "Mélanger la farine aux jaunes, puis ajouter les blancs en coupant et soulevant la pâte pour ne pas chasser l'air contenu dans les blancs. Terminer en mélangeant le beurre fondu.",
+      "Verser la pâte dans le couvercle servant de plaque et cuire à four chaud 7 à 8 min.",
+      "Pendant la cuisson, préparer un papier sulfurisé plus grand que le biscuit, le beurrer et le saupoudrer de sucre. Le placer sur une table pas très loin du four, avec la confiture et une cuillère ou un couteau à bout rond.",
+      "Lorsque le gâteau est cuit, le démouler très rapidement sur le papier, le garnir de confiture, le rouler.",
+      "Mettre sur le plat, laisser refroidir. Servir coupé en tranches biaisées : les extrémités ne se présentent pas."
+    ]
+  },
+  {
+    "id": "pate-feuilletee",
+    "title": "Pâte feuilletée",
+    "category": "base",
+    "carnet": true,
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "name": "farine"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "eau"
+          },
+          {
+            "qtyText": "la moitié du poids de la détrempe",
+            "name": "margarine",
+            "note": "ferme, ou beurre malaxé, ou margarine pour feuilletage dite « beurre blanc »"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Détrempe : mettre la farine tamisée et le sel dans la terrine, faire la fontaine, y verser les 3/4 de l'eau.",
+      "Pétrir vivement du bout des doigts, sans presque travailler la pâte, pour ne lui donner aucune élasticité. La détrempe doit avoir la même consistance que la matière grasse, plutôt ferme que molle.",
+      "Si l'eau ne suffit pas, refaire la fontaine avec la farine restante et recommencer. Réunir les deux pâtons, se sécher les mains avec de la farine, achever le mélange du bout des doigts et non avec la paume de la main. Laisser reposer 20 min.",
+      "Matière grasse : peser la détrempe. Prendre la moitié de son poids de margarine, la manier pour la rendre malléable, lui donner une forme cubique.",
+      "Feuilletage : fariner légèrement la planche, les mains, le rouleau. Étendre la détrempe sur 1 cm d'épaisseur. Mettre la matière grasse au milieu. Rabattre les 4 pans de la pâte pour l'enfermer.",
+      "Étendre la pâte au rouleau en une bande longue, étroite et régulière, que l'on amincit jusqu'à commencer à apercevoir le beurre.",
+      "Plier la pâte en 3 : rabattre un bout sur le milieu, puis l'autre bout par-dessus le premier. C'est ce qu'on appelle « donner un tour ».",
+      "Tourner la pâte dans l'autre sens. L'allonger à nouveau au rouleau, puis plier en 3 : c'est le 2e tour. Laisser reposer la pâte au frais 20 min.",
+      "Donner encore deux tours, qui seront les derniers.",
+      "On peut utiliser la pâte immédiatement après le 6e tour."
+    ],
+    "notes": [
+      "Le carnet ne note pas les quantités : il donne seulement le poids de la matière grasse, la moitié de celui de la détrempe.",
+      "Le carnet décrit quatre tours puis parle du 6e tour : il manque peut-être deux tours et un repos."
+    ]
+  },
+  {
+    "id": "oeufs-a-la-neige",
+    "title": "Œufs à la neige",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation et cuisson des blancs",
+        "min": 20
+      },
+      {
+        "label": "Crème anglaise",
+        "min": 10
+      },
+      {
+        "label": "Refroidissement",
+        "min": 60
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 0.5,
+            "unit": "l",
+            "name": "lait"
+          },
+          {
+            "qty": 75,
+            "unit": "g",
+            "name": "sucre",
+            "note": "pour le lait"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 0.5,
+            "unit": "gousse",
+            "name": "vanille"
+          },
+          {
+            "qty": 25,
+            "unit": "g",
+            "name": "sucre",
+            "note": "pour les blancs"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire bouillir le lait avec le sucre et la vanille.",
+      "Casser les œufs en séparant les blancs des jaunes. Réserver les jaunes.",
+      "Battre les blancs en neige très ferme, puis les sucrer.",
+      "Faire tomber une partie des blancs par cuillerées dans le lait frémissant. Les laisser pocher sans bouillir et les retourner au bout de 2 min environ.",
+      "Quand ils sont un peu fermes, les égoutter dans une passoire posée sur une assiette.",
+      "Faire pocher tous les blancs de la sorte.",
+      "Faire une crème anglaise avec le lait et les jaunes d'œufs. La passer s'il y a lieu.",
+      "Verser la crème dans un plat creux et disposer les blancs d'œufs dessus. Servir bien froid."
+    ],
+    "notes": [
+      "Pour obtenir de beaux œufs à la neige, utiliser des œufs bien frais ou d'une excellente conservation. En les cassant, prendre soin de ne pas mettre de parcelles de jaune dans les blancs. Battre les blancs jusqu'à ce qu'ils soient bien fermes, mais pas au-delà, et les utiliser immédiatement."
+    ]
+  },
+  {
+    "id": "quatre-quarts-marbre",
+    "title": "Quatre-quarts marbré",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 10,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 45
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 6,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 360,
+            "unit": "g",
+            "name": "sucre",
+            "note": "semoule, le poids des œufs"
+          },
+          {
+            "qty": 360,
+            "unit": "g",
+            "name": "farine",
+            "note": "le poids des œufs"
+          },
+          {
+            "qty": 360,
+            "unit": "g",
+            "name": "beurre",
+            "note": "le poids des œufs, + un peu pour le moule"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "chocolat à cuire"
+          },
+          {
+            "qtyText": "une goutte",
+            "name": "eau"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Peser les six œufs. Préparer le même poids de sucre semoule, de farine et de beurre.",
+      "Battre les œufs avec le sucre. Quand le mélange est crémeux, ajouter la farine, puis le beurre ramolli. Mélanger.",
+      "Faire fondre 100 g de chocolat à cuire avec une goutte d'eau.",
+      "L'ajouter à la pâte en donnant seulement deux ou trois tours de spatule, pour ne pas le mélanger complètement.",
+      "Verser dans un moule beurré et fariné. Cuire 45 min à four moyen.",
+      "Démouler refroidi."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de personnes : 10 est une estimation.",
+      "Le carnet dit de prendre le même poids de sucre, de farine et de beurre que les six œufs : 360 g est une estimation."
+    ]
+  },
+  {
+    "id": "pates-au-gratin",
+    "title": "Pâtes au gratin",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 15
+      }
+    ],
+    "source": "Carte imprimée",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 400,
+            "unit": "g",
+            "name": "pâtes"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "gruyère",
+            "note": "râpé"
+          },
+          {
+            "qtyText": "un bon morceau",
+            "name": "beurre",
+            "note": "+ quelques noisettes pour le dessus et pour le plat"
+          },
+          {
+            "qtyText": "quelques petits morceaux",
+            "name": "jambon"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire cuire les pâtes et les égoutter.",
+      "Encore chaudes, les mélanger avec un bon morceau de beurre et la plus grande partie du gruyère.",
+      "Verser dans un plat à gratin beurré et égaliser.",
+      "Parsemer de petits morceaux de beurre, puis du reste de gruyère.",
+      "Mettre à four vif 15 min.",
+      "Décorer de petits morceaux de jambon."
+    ],
+    "notes": [
+      "La carte ne donne ni quantités ni nombre de personnes : 4 personnes, 400 g de pâtes et 100 g de gruyère sont des estimations."
+    ]
+  },
+  {
+    "id": "clafoutis",
+    "title": "Clafoutis",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 30
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 4,
+            "unit": "c. à soupe",
+            "name": "sucre"
+          },
+          {
+            "qty": 4,
+            "unit": "c. à soupe",
+            "name": "huile"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "jaunes et blancs séparés"
+          },
+          {
+            "qty": 3,
+            "unit": "c. à soupe",
+            "name": "farine"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Mélanger le sucre, l'huile, les jaunes d'œufs et la farine.",
+      "Battre les blancs en neige bien ferme. Les ajouter au mélange.",
+      "Faire cuire 1/2 heure à four chaud."
+    ],
+    "notes": [
+      "Le carnet ne dit pas quel fruit mettre.",
+      "Le carnet n'indique pas le nombre de personnes : 4 est une estimation."
+    ]
+  },
+  {
+    "id": "gateau-au-cafe",
+    "title": "Gâteau au café",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 8,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 35
+      }
+    ],
+    "source": "Coupure de presse",
+    "sections": [
+      {
+        "name": "Gâteau",
+        "items": [
+          {
+            "qty": 140,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 140,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "entiers"
+          },
+          {
+            "qty": 170,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 5,
+            "unit": "g",
+            "name": "levure chimique"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "lait"
+          },
+          {
+            "name": "essence de vanille"
+          }
+        ]
+      },
+      {
+        "name": "Crème au café",
+        "items": [
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 80,
+            "unit": "g",
+            "name": "sucre",
+            "note": "fin"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "eau",
+            "note": "chaude"
+          },
+          {
+            "qty": 1,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "jaune seulement, battu"
+          },
+          {
+            "qty": 2,
+            "unit": "tasse",
+            "name": "café",
+            "note": "très fort"
+          }
+        ]
+      },
+      {
+        "name": "Décor",
+        "items": [
+          {
+            "name": "biscuits cuillers"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "rhum",
+            "note": "coupé d'eau"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "chocolat à cuire"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "amandes",
+            "note": "mondées et moulues"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Travailler le beurre en crème. Ajouter le sucre, puis, en alternant, la farine tamisée avec la levure et les œufs un par un. Ajouter un peu de lait si la pâte est sèche. Parfumer à la vanille.",
+      "Verser dans un moule rond ou ovale. Cuire à four moyen 35 à 40 min.",
+      "Démouler et laisser refroidir.",
+      "Crème : battre le beurre en y ajoutant peu à peu le sucre, éventuellement l'eau chaude, puis le jaune d'œuf et le café.",
+      "Couper le gâteau en deux dans l'épaisseur. Le garnir avec la moitié de la crème, puis le reformer.",
+      "Arroser de chocolat fondu et parsemer d'amandes.",
+      "Tremper les biscuits dans le rhum coupé d'eau, les égoutter. Tremper une extrémité dans le chocolat fondu et en décorer le gâteau."
+    ],
+    "notes": [
+      "La coupure n'indique pas le nombre de personnes : 8 est une estimation."
+    ]
+  },
+  {
+    "id": "cake-au-cafe",
+    "title": "Cake au café",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 8,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 45
+      }
+    ],
+    "source": "Coupure de presse",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 4,
+            "unit": "tasse",
+            "name": "farine",
+            "note": "tasses à café"
+          },
+          {
+            "qty": 3,
+            "unit": "tasse",
+            "name": "sucre",
+            "note": "tasses à café"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 1,
+            "unit": "tasse",
+            "name": "raisins secs",
+            "note": "sans pépins"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "rhum",
+            "note": "pour faire macérer les raisins"
+          },
+          {
+            "qty": 2,
+            "unit": "sachet",
+            "name": "fruits confits"
+          },
+          {
+            "qty": 4,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "entiers"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "vanille en poudre"
+          },
+          {
+            "qty": 1,
+            "unit": "tasse",
+            "name": "café",
+            "note": "très fort et froid"
+          },
+          {
+            "qty": 1,
+            "unit": "sachet",
+            "name": "levure chimique"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire macérer les raisins secs dans le rhum.",
+      "Ramollir le beurre et le fouetter en crème. Ajouter le sucre.",
+      "Ajouter les œufs un par un en remuant très vivement.",
+      "Mélanger la farine, la levure et la vanille, puis les incorporer.",
+      "Ajouter les fruits confits, les raisins et le café.",
+      "Verser dans un moule à cake. Cuire à four doux 3/4 d'heure."
+    ],
+    "notes": [
+      "La coupure n'indique pas le nombre de personnes : 8 est une estimation."
+    ]
+  },
+  {
+    "id": "choux-au-cafe",
+    "title": "Choux au café",
+    "category": "dessert",
+    "carnet": true,
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 30
+      }
+    ],
+    "source": "Coupure de presse",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 0.25,
+            "unit": "l",
+            "name": "café",
+            "note": "fort"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 4,
+            "unit": "tasse",
+            "name": "farine"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "sucre"
+          },
+          {
+            "qty": 4,
+            "qtyMax": 5,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "selon leur grosseur"
+          },
+          {
+            "name": "crème pâtissière au café",
+            "note": "pour garnir"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Mettre dans une casserole le café, le beurre, le sel et le sucre. Porter à ébullition jusqu'à ce que le beurre soit fondu.",
+      "Retirer du feu. Verser la farine d'un coup en remuant vivement à la cuillère en bois.",
+      "Remettre sur le feu 2 min en remuant sans arrêt.",
+      "Hors du feu, ajouter les œufs un par un. La pâte doit être lisse.",
+      "Avec une cuillère à soupe, faire de petits tas sur une plaque. Cuire à four moyen 1/2 heure.",
+      "Sortir les choux du four et les garnir de crème pâtissière au café."
+    ],
+    "notes": [
+      "La coupure n'indique pas le nombre de choux.",
+      "La coupure est rognée sur le bord droit : quelques mots manquent.",
+      "La mesure de la farine est coupée après « 4 tasses » : ce sont peut-être des tasses à café."
+    ]
+  },
+  {
+    "id": "meringue",
+    "title": "Meringue",
+    "category": "dessert",
+    "carnet": true,
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 4,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "blancs seulement"
+          },
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "sucre",
+            "note": "en poudre"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "vanille"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Mettre les blancs dans le bassin en cuivre réservé à cet usage. Les battre en neige très ferme au fouet.",
+      "Incorporer rapidement, à la spatule, le sucre en poudre et un peu de vanille. Travailler trop longtemps ramollirait la pâte.",
+      "Le principe essentiel de la réussite est la fermeté des blancs. Cette meringue sert à faire des coquilles de meringue."
+    ],
+    "notes": [
+      "Le carnet n'indique pas combien de coquilles de meringue on obtient.",
+      "Le carnet ne donne pas la cuisson."
+    ]
+  },
+  {
+    "id": "pizza",
+    "title": "Pizza",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "name": "pâte à pain",
+            "plural": "pâtes à pain",
+            "recipe": "pate-a-pain"
+          },
+          {
+            "qty": 80,
+            "unit": "g",
+            "name": "huile d'olive"
+          },
+          {
+            "qty": 800,
+            "unit": "g",
+            "name": "tomates"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "oignons"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "jambon"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "gruyère"
+          },
+          {
+            "name": "anchois"
+          },
+          {
+            "name": "olives"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Éplucher et épépiner les tomates. Couper les oignons en menus morceaux et le jambon.",
+      "Dans l'huile d'olive, faire revenir les tomates, les oignons et le jambon. Faire cuire 1/2 heure.",
+      "Au moment de mettre au four sur la pâte à pain, ajouter le gruyère.",
+      "Saler, poivrer. Garnir d'anchois et d'olives."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de personnes : 6 est une estimation.",
+      "Le carnet ne donne ni la température ni la durée de cuisson au four."
+    ]
+  },
+  {
+    "id": "pate-a-pain",
+    "title": "Pâte à pain",
+    "category": "base",
+    "carnet": true,
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "name": "levure de boulanger"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "eau"
+          },
+          {
+            "name": "farine"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Délayer la levure de boulanger dans un peu d'eau et la mélanger à la farine.",
+      "Recouvrir d'un torchon jusqu'à ce que la pâte double de volume."
+    ],
+    "notes": [
+      "Le carnet ne note pas les quantités."
+    ]
+  },
+  {
+    "id": "tarte-a-l-oignon",
+    "title": "Tarte à l'oignon",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 35
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "name": "pâte brisée",
+            "plural": "pâtes brisées",
+            "recipe": "pate-brisee",
+            "note": "ou pâte à pain"
+          },
+          {
+            "qty": 700,
+            "unit": "g",
+            "name": "oignons"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "farine",
+            "note": "cuillerée non précisée"
+          },
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "crème"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Couper les oignons en tranches fines. Les faire revenir dans le beurre et laisser cuire 30 min.",
+      "Ajouter 1 cuillerée de farine.",
+      "Étendre sur la pâte. Saler, poivrer.",
+      "Ajouter une migaine : les 2 œufs battus avec la crème, sel, poivre.",
+      "Cuire au four 35 min."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de personnes : 6 est une estimation.",
+      "Le carnet dit seulement « la pâte », sans préciser s'il s'agit de pâte brisée ou de pâte à pain.",
+      "Dans le carnet, la migaine est écrite après la cuisson : elle est placée ici avant, comme pour une quiche."
+    ]
+  },
+  {
+    "id": "choux-a-la-creme",
+    "title": "Choux à la crème",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 30,
+      "unit": "choux"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 25
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "name": "Crème pâtissière",
+        "items": [
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 1,
+            "unit": "l",
+            "name": "lait"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "beurre"
+          }
+        ]
+      },
+      {
+        "name": "Pâte à choux",
+        "items": [
+          {
+            "qty": 0.25,
+            "unit": "l",
+            "name": "eau"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "beurre",
+            "note": "+ un peu pour la tôle"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Crème : mélanger les œufs et le sucre. Ajouter la farine en pluie en remuant.",
+      "Mouiller avec le lait chaud. Verser dans une casserole.",
+      "Chauffer doucement, sans faire bouillir. Quand la crème épaissit, la battre.",
+      "Rendre la crème homogène en ajoutant le beurre par petites quantités.",
+      "Pâte : mettre dans une casserole l'eau, du sel et le beurre. Faire chauffer jusqu'à l'ébullition.",
+      "Verser d'un seul coup la farine. Remuer vivement en formant une boule qui ne colle plus à la casserole. Laisser refroidir.",
+      "Ajouter les 3 œufs à la pâte, en les cassant l'un après l'autre.",
+      "Garnir une douille (ou prendre une cuillère à café) et faire de petits tas, de la taille d'une noix, sur une tôle beurrée. Bien les espacer : ils gonflent de 3 fois leur volume.",
+      "Faire cuire à four chaud 25 min. Sortir et laisser refroidir.",
+      "Couper les choux et les garnir de crème pâtissière."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de choux : 30 est une estimation."
+    ]
+  },
+  {
+    "id": "creme-pour-paris-brest",
+    "title": "Crème pour Paris-Brest",
+    "category": "base",
+    "carnet": true,
+    "portions": {
+      "count": 250,
+      "unit": "ml de lait"
+    },
+    "portionsNote": "1/4 de litre de lait",
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 0.25,
+            "unit": "l",
+            "name": "lait"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 25,
+            "unit": "g",
+            "name": "poudre pour crème pâtissière"
+          },
+          {
+            "qty": 75,
+            "unit": "g",
+            "name": "beurre",
+            "note": "ramolli, pas fondu"
+          },
+          {
+            "qtyText": "selon votre goût",
+            "name": "pralin"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire une crème pâtissière assez épaisse.",
+      "Ajouter le pralin selon votre goût.",
+      "Quand la crème est froide, ajouter le beurre ramolli.",
+      "Mélanger au batteur électrique jusqu'à ce que la crème soit bien légère."
+    ],
+    "notes": [
+      "Le carnet donne les quantités pour 1/4 de litre de lait, sans nombre de personnes : un Paris-Brest pour 6 est une estimation.",
+      "Le carnet écrit « 25 g de crème pâtissière » : il s'agit sans doute de poudre pour crème pâtissière."
+    ]
+  },
+  {
+    "id": "escargots-au-chocolat",
+    "title": "Escargots au chocolat",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 12,
+      "unit": "escargots"
+    },
+    "portionsNote": "environ 12 escargots",
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 15
+      },
+      {
+        "label": "Réfrigération",
+        "min": 30
+      },
+      {
+        "label": "Cuisson",
+        "min": 15
+      }
+    ],
+    "source": "Carte imprimée (dessert pour enfants)",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "name": "pâte brisée",
+            "plural": "pâtes brisées",
+            "recipe": "pate-brisee",
+            "note": "prête à dérouler"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "chocolat pâtissier"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 90,
+            "unit": "g",
+            "name": "beurre",
+            "note": "60 g + 30 g"
+          },
+          {
+            "qty": 60,
+            "unit": "g",
+            "name": "sucre",
+            "note": "en poudre"
+          },
+          {
+            "qty": 1,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "jaune seulement"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "eau"
+          }
+        ]
+      },
+      {
+        "name": "Décor",
+        "items": [
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "chocolat pâtissier",
+            "optional": true
+          },
+          {
+            "qty": 30,
+            "unit": "g",
+            "name": "beurre",
+            "optional": true
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "eau",
+            "optional": true
+          },
+          {
+            "name": "vermicelles multicolores",
+            "optional": true
+          },
+          {
+            "name": "billes de mimosa en sucre",
+            "note": "ou boules argentées",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Préchauffer le four th. 6 (200 °C). Faire fondre au bain-marie le chocolat avec 30 g de beurre et l'eau.",
+      "Dans un saladier, mélanger 60 g de beurre, le sucre, le jaune d'œuf, la farine et le chocolat fondu. Former une grosse boule.",
+      "Dérouler la pâte brisée. Étaler dessus la pâte au chocolat, à la même taille, pour la recouvrir entièrement.",
+      "Rouler les deux pâtes ensemble jusqu'aux deux tiers. Couper le côté arrondi pour avoir un bord droit, parallèle au rouleau. Rabattre environ 1 cm de pâte : ce sera la tête de l'escargot.",
+      "Mettre le rouleau 30 min au réfrigérateur, puis le couper en rondelles d'environ 2 cm.",
+      "Poser les escargots debout sur une plaque couverte de papier cuisson. Cuire 15 à 20 min.",
+      "Décor : pendant la cuisson, faire fondre le chocolat du décor avec le beurre et l'eau. À la sortie du four, tremper les escargots en partie dans le chocolat, puis dans les vermicelles. Poser les billes de sucre pour faire les yeux."
+    ]
+  },
+  {
+    "id": "beignets-de-carnaval",
+    "title": "Beignets de carnaval",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 20
+      },
+      {
+        "label": "Cuisson",
+        "min": 20
+      }
+    ],
+    "source": "Dépliant imprimé",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 80,
+            "unit": "g",
+            "name": "fécule de maïs",
+            "note": "8 cuillerées à soupe rases"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 75,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 4,
+            "unit": "c. à soupe",
+            "name": "rhum",
+            "note": "ou Curaçao"
+          },
+          {
+            "qty": 2,
+            "unit": "sachet",
+            "name": "sucre vanillé"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "sucre",
+            "note": "en poudre"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel",
+            "note": "fin"
+          },
+          {
+            "qty": 0.5,
+            "unit": "sachet",
+            "name": "levure chimique"
+          },
+          {
+            "qty": 1,
+            "name": "citron",
+            "plural": "citrons",
+            "note": "le zeste, râpé finement"
+          },
+          {
+            "qty": 2,
+            "unit": "sachet",
+            "name": "sucre glace vanillé"
+          },
+          {
+            "name": "huile",
+            "note": "pour la friture"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Mélanger la farine, la fécule, les sucres et le sel. Ajouter les œufs un à un, puis le beurre ramolli et le rhum (ou le Curaçao).",
+      "Les mains farinées, pétrir en une pâte épaisse en ajoutant la levure et le zeste de citron. Ne pas travailler trop longtemps.",
+      "Sur une planche bien farinée, étaler la pâte finement au rouleau. Découper des formes : carrés, ronds, losanges, tresses, rubans…",
+      "Plonger les beignets un à un dans la friture chaude. Les retourner pour les faire dorer.",
+      "Égoutter et saupoudrer de sucre glace. Ils se mangent chauds ou froids."
+    ],
+    "notes": [
+      "Le dépliant n'indique pas le nombre de personnes : 6 est une estimation.",
+      "Le dépliant ne liste pas l'huile de friture : elle a été ajoutée.",
+      "Variante au citron : ajouter à la pâte 4 cuillerées à soupe de lait et le jus d'un citron.",
+      "La suite de la variante au citron est coupée sur la photo."
+    ]
+  },
+  {
+    "id": "tartelettes-mousseuses-au-chocolat",
+    "title": "Tartelettes mousseuses au chocolat",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "portionsNote": "6 à 8 personnes",
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 30
+      },
+      {
+        "label": "Cuisson",
+        "min": 15
+      }
+    ],
+    "source": "Carte imprimée",
+    "sections": [
+      {
+        "name": "Pâte sablée",
+        "items": [
+          {
+            "qty": 75,
+            "unit": "g",
+            "name": "chocolat pâtissier"
+          },
+          {
+            "qty": 1,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "beurre"
+          }
+        ]
+      },
+      {
+        "name": "Mousse au chocolat",
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "chocolat pâtissier"
+          },
+          {
+            "qty": 6,
+            "unit": "c. à soupe",
+            "name": "eau"
+          },
+          {
+            "qty": 20,
+            "unit": "cl",
+            "name": "crème liquide"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "amandes effilées"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Pâte : battre l'œuf avec le sucre jusqu'à ce que le mélange blanchisse. Ajouter la farine d'un coup, mélanger à la spatule puis du bout des doigts.",
+      "Ajouter le beurre en morceaux et le chocolat râpé grossièrement. Travailler vite jusqu'à ce que la pâte ne colle plus. Laisser reposer au moins 15 min au réfrigérateur.",
+      "Préchauffer le four th. 7 (220 °C).",
+      "Étaler la pâte et en garnir des moules à tartelettes. Piquer le fond à la fourchette et cuire à blanc environ 15 min, th. 6 (200 °C). Laisser refroidir, puis démouler.",
+      "Mousse : faire fondre le chocolat en morceaux au bain-marie avec l'eau.",
+      "Fouetter la crème bien froide jusqu'à ce qu'elle épaississe.",
+      "Incorporer peu à peu le chocolat fondu et refroidi à la crème fouettée, en mélangeant délicatement. Garder au frais.",
+      "Garnir les fonds de tartelettes de mousse. Décorer d'amandes effilées concassées."
+    ],
+    "notes": [
+      "Les fonds peuvent être faits la veille, la mousse ajoutée au dernier moment."
+    ]
+  },
+  {
+    "id": "gratin-amandine",
+    "title": "Gratin amandine",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 5,
+      "unit": "personnes"
+    },
+    "portionsNote": "5 à 6 personnes",
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 15
+      },
+      {
+        "label": "Cuisson",
+        "min": 15
+      }
+    ],
+    "source": "Carte imprimée",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "chocolat pâtissier"
+          },
+          {
+            "qty": 25,
+            "unit": "cl",
+            "name": "lait"
+          },
+          {
+            "qty": 4,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "sucre",
+            "note": "en poudre"
+          },
+          {
+            "qty": 20,
+            "unit": "cl",
+            "name": "crème fraîche épaisse"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "poudre d'amandes"
+          },
+          {
+            "qty": 30,
+            "unit": "g",
+            "name": "amandes effilées"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Préchauffer le four th. 6 (200 °C).",
+      "Faire fondre doucement le chocolat en morceaux dans une casserole avec le lait. Bien mélanger.",
+      "Battre les œufs en omelette avec le sucre.",
+      "Ajouter la crème et la poudre d'amandes. Verser peu à peu le lait chocolaté en remuant.",
+      "Cuire dans de petits plats à œufs 15 min au four.",
+      "Décorer de quelques amandes effilées dorées à la poêle. Servir chaud ou tiède."
+    ],
+    "notes": [
+      "Parfumer avec le zeste râpé d'une orange ou quelques gouttes de cognac."
+    ]
+  },
+  {
+    "id": "gateau-a-la-noix-de-coco",
+    "title": "Gâteau à la noix de coco",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 8,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 30
+      }
+    ],
+    "source": "Carnet",
+    "sections": [
+      {
+        "name": "Pâte",
+        "items": [
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 3,
+            "unit": "c. à soupe",
+            "name": "lait"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "huile"
+          },
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 1,
+            "unit": "sachet",
+            "name": "levure chimique"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel"
+          },
+          {
+            "qty": 3,
+            "name": "pomme",
+            "plural": "pommes",
+            "note": "ou poires"
+          }
+        ]
+      },
+      {
+        "name": "Dessus",
+        "items": [
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "beurre",
+            "note": "+ un peu pour le moule"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "noix de coco"
+          },
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Bien mélanger la farine, le sucre, le lait, l'huile, les œufs, la levure et le sel.",
+      "Mettre la préparation dans un moule à tarte beurré.",
+      "Étendre dessus des pommes ou des poires coupées en lamelles.",
+      "Dans une casserole, à feu doux, mettre le beurre, le sucre, la noix de coco et les œufs. Bien mélanger.",
+      "Étendre cette préparation sur les fruits.",
+      "Cuire 30 min à four moyen, th. 5-6."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre de personnes : 8 est une estimation.",
+      "Un chiffre taché précède « 30 min » dans le carnet : la durée de cuisson n'est pas certaine.",
+      "Le carnet ne note pas la quantité de fruits : 3 pommes ou poires est une estimation."
+    ]
+  },
+  {
+    "id": "roti-de-dinde-froid-a-la-suedoise",
+    "title": "Rôti de dinde froid à la suédoise",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 25
+      },
+      {
+        "label": "Cuisson",
+        "min": 15
+      }
+    ],
+    "source": "Carte imprimée",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "name": "rôti de dinde",
+            "plural": "rôtis de dinde",
+            "note": "cuit, froid"
+          },
+          {
+            "qty": 6,
+            "name": "pomme",
+            "plural": "pommes"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "jus de citron"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "noix de muscade",
+            "note": "râpée"
+          },
+          {
+            "qty": 1,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "jaune seulement"
+          },
+          {
+            "qty": 0.25,
+            "unit": "l",
+            "name": "huile"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "moutarde"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Laver 4 pommes et les cuire 15 min dans de l'eau bouillante légèrement salée. Les égoutter et les passer au tamis.",
+      "Mettre cette compote dans une petite casserole à fond épais et la dessécher longuement à feu doux, en remuant sans arrêt à la cuillère en bois. Retirer du feu, laisser refroidir.",
+      "Éplucher les 2 autres pommes, retirer le cœur et les pépins, les couper en lamelles fines. Les saupoudrer de muscade, les arroser de jus de citron et laisser macérer.",
+      "Sauce : faire une mayonnaise avec le jaune d'œuf, l'huile et la moitié de la moutarde. Saler, poivrer.",
+      "Quand elle est bien ferme, mélanger la compote froide et épaisse avec le reste de moutarde, puis l'incorporer à la mayonnaise.",
+      "Pour servir, disposer les pommes émincées au centre du plat, les entourer des tranches de rôti de dinde froid. Servir la sauce en saucière."
+    ],
+    "notes": [
+      "La carte n'indique pas le nombre de personnes : 6 est une estimation.",
+      "La carte n'indique pas le poids du rôti de dinde."
+    ]
+  },
+  {
+    "id": "poulet-fume-en-salade",
+    "title": "Poulet fumé en salade",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 20
+      },
+      {
+        "label": "Cuisson",
+        "min": 10
+      }
+    ],
+    "source": "Carte imprimée",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "name": "poulet fumé",
+            "plural": "poulets fumés",
+            "note": "petit"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "riz à cuisson rapide"
+          },
+          {
+            "qty": 1,
+            "name": "cœur de céleri",
+            "plural": "cœurs de céleri"
+          },
+          {
+            "qty": 1,
+            "name": "poivron vert",
+            "plural": "poivrons verts"
+          },
+          {
+            "qty": 1,
+            "name": "citron",
+            "plural": "citrons",
+            "note": "le jus"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "moutarde"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "crème fraîche"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "huile d'olive"
+          },
+          {
+            "qty": 10,
+            "name": "olive noire",
+            "plural": "olives noires"
+          },
+          {
+            "name": "fines herbes"
+          },
+          {
+            "qty": 1,
+            "unit": "branche",
+            "name": "thym"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Laver soigneusement le riz. Le cuire 8 à 10 min dans de l'eau bouillante salée avec la branche de thym.",
+      "Retirer la peau du poulet. Couper la viande en fines aiguillettes et la mettre dans un saladier.",
+      "Laver le céleri et le poivron, épépiner le poivron. Couper les deux en fines lamelles.",
+      "Égoutter le riz, retirer le thym, verser le riz dans le saladier.",
+      "Dans un bol, mélanger la moutarde, le jus de citron, la crème, l'huile et les fines herbes hachées. Assaisonner.",
+      "Verser la sauce dans le saladier et mélanger. Décorer d'olives noires et servir bien frais."
+    ],
+    "notes": [
+      "La carte n'indique pas le nombre de personnes : 4 est une estimation."
+    ]
+  },
+  {
+    "id": "charlotte-aux-peches",
+    "title": "Charlotte aux pêches",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 8,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 30
+      },
+      {
+        "label": "Cuisson",
+        "min": 15
+      },
+      {
+        "label": "Réfrigération",
+        "min": 180
+      }
+    ],
+    "source": "Carte imprimée",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "biscuits à la cuiller"
+          },
+          {
+            "qty": 1,
+            "unit": "kg",
+            "name": "pêches blanches",
+            "note": "belles"
+          },
+          {
+            "qty": 8,
+            "unit": "cl",
+            "name": "cognac"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 0.5,
+            "unit": "l",
+            "name": "lait"
+          },
+          {
+            "qty": 30,
+            "unit": "g",
+            "name": "fécule"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "name": "papier aluminium"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire bouillir le lait. Séparer les blancs des jaunes.",
+      "Travailler les jaunes avec 100 g de sucre jusqu'à ce que le mélange blanchisse, puis ajouter la fécule. Délayer avec le lait chaud.",
+      "Chauffer à feu doux et laisser épaissir sans cesser de remuer. Laisser tiédir.",
+      "Éplucher les pêches. En couper la moitié en dés et le reste en deux. Les arroser de 5 cl de cognac, les saupoudrer du reste de sucre et laisser macérer.",
+      "Quand la crème est tiède, y ajouter le reste du cognac. Battre les blancs en neige très ferme et les incorporer délicatement à la crème.",
+      "Égoutter les pêches. Mettre de côté les demi-pêches pour le décor.",
+      "Imbiber les biscuits du jus de macération. En garnir le fond et les bords d'un moule à charlotte.",
+      "Remplir le moule de couches de crème, de dés de pêches et de biscuits, jusqu'à épuisement. Finir par une couche de biscuits.",
+      "Couvrir d'une feuille d'aluminium, bien tasser et poser une assiette dessus. Mettre 3 h dans la partie la plus froide du réfrigérateur.",
+      "Démouler au moment de servir et décorer avec les demi-pêches."
+    ],
+    "notes": [
+      "La carte n'indique pas le nombre de personnes : 8 est une estimation."
+    ]
+  },
+  {
+    "id": "omelette-farcie-et-gratinee",
+    "title": "Omelette farcie et gratinée",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 10
+      },
+      {
+        "label": "Cuisson",
+        "min": 15
+      }
+    ],
+    "source": "Carte imprimée",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 8,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 0.5,
+            "unit": "boîte",
+            "name": "fonds d'artichauts"
+          },
+          {
+            "qty": 80,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 1,
+            "unit": "sachet",
+            "name": "sauce béchamel"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "gruyère",
+            "note": "râpé"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Couper les fonds d'artichauts en dés et les faire revenir dans 30 g de beurre.",
+      "Battre les œufs en omelette, saler, poivrer.",
+      "Faire chauffer 40 g de beurre dans une poêle. Y verser les œufs et les laisser prendre 3 à 4 min à feu assez vif, en mélangeant à la fourchette.",
+      "Dès que l'omelette est un peu sèche sur les bords et encore baveuse au centre, y verser les artichauts. Replier l'omelette et la faire glisser dans un plat allant au four.",
+      "Faire chauffer le gril du four. Napper l'omelette de béchamel, saupoudrer de gruyère, parsemer du reste de beurre en noisettes.",
+      "Faire gratiner 5 min sous le gril."
+    ],
+    "notes": [
+      "La carte n'indique pas le nombre de personnes : 4 est une estimation."
+    ]
+  },
+  {
+    "id": "confit-d-oignons",
+    "title": "Confit d'oignons",
+    "category": "accompagnement",
+    "carnet": true,
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 5
+      },
+      {
+        "label": "Cuisson",
+        "min": 25
+      }
+    ],
+    "source": "Site de recettes",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 500,
+            "unit": "g",
+            "name": "oignons"
+          },
+          {
+            "qty": 4,
+            "unit": "c. à soupe",
+            "name": "huile d'olive",
+            "note": "bonnes cuillerées"
+          },
+          {
+            "qty": 3,
+            "qtyMax": 4,
+            "unit": "c. à soupe",
+            "name": "vinaigre balsamique"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "sucre",
+            "note": "en poudre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Éplucher les oignons et les émincer.",
+      "Faire chauffer l'huile d'olive dans une poêle, puis y mettre les oignons.",
+      "Les faire revenir à feu vif sans qu'ils accrochent. S'ils accrochent, ajouter une cuillerée d'eau plutôt que de l'huile.",
+      "Quand ils sont transparents, déglacer avec le vinaigre balsamique (3 à 4 cuillerées à soupe).",
+      "Baisser le feu, ajouter le sucre et laisser mijoter encore 15 min."
+    ],
+    "notes": [
+      "La feuille indique « pour X personnes » : 4 est une estimation."
+    ]
+  },
+  {
+    "id": "foret-noire",
+    "title": "Forêt noire",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "portionsNote": "6 à 8 personnes",
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 30
+      },
+      {
+        "label": "Cuisson",
+        "min": 50
+      },
+      {
+        "label": "Réfrigération",
+        "min": 210
+      }
+    ],
+    "source": "Page de magazine",
+    "sections": [
+      {
+        "name": "Biscuit",
+        "items": [
+          {
+            "qty": 110,
+            "unit": "g",
+            "name": "chocolat noir à cuire"
+          },
+          {
+            "qty": 7,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "6 entiers + 1 blanc"
+          },
+          {
+            "qty": 130,
+            "unit": "g",
+            "name": "pâte d'amande",
+            "note": "en rouleau"
+          },
+          {
+            "qty": 160,
+            "unit": "g",
+            "name": "sucre",
+            "note": "en poudre"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel",
+            "note": "fin"
+          },
+          {
+            "qty": 10,
+            "unit": "g",
+            "name": "beurre",
+            "note": "pour le moule"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "farine",
+            "note": "pour le moule"
+          }
+        ]
+      },
+      {
+        "name": "Sirop",
+        "items": [
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 35,
+            "unit": "cl",
+            "name": "eau"
+          },
+          {
+            "qty": 10,
+            "unit": "cl",
+            "name": "kirsch"
+          }
+        ]
+      },
+      {
+        "name": "Crème",
+        "items": [
+          {
+            "qty": 80,
+            "unit": "cl",
+            "name": "crème fraîche liquide"
+          },
+          {
+            "qty": 2,
+            "unit": "sachet",
+            "name": "sucre vanillé"
+          },
+          {
+            "qty": 300,
+            "unit": "g",
+            "name": "cerises à l'eau-de-vie"
+          }
+        ]
+      },
+      {
+        "name": "Décor",
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "chocolat noir à cuire"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Biscuit : faire fondre le chocolat au bain-marie. Râper la pâte d'amande en fins copeaux et la mixer 3 min.",
+      "Séparer les blancs des jaunes. Ajouter les jaunes à la pâte d'amande et mixer 5 min, puis ajouter le chocolat fondu et mixer 1 min.",
+      "Monter les 7 blancs en neige ferme avec le sel, en ajoutant peu à peu le sucre. Verser la préparation au chocolat dans une jatte et y incorporer délicatement les blancs.",
+      "Beurrer un moule à manqué et le fariner. Y verser la pâte et cuire 40 min au four préchauffé à 180 °C (th. 6).",
+      "Démouler sur une grille et laisser refroidir. Couper le biscuit en trois disques (couteau électrique ou couteau-scie).",
+      "Sirop : porter doucement à ébullition le sucre et l'eau froide, retirer du feu. Une fois froid, ajouter le kirsch. Imbiber chaque disque de sirop à la cuillère.",
+      "Crème : mettre deux jattes 4 min au congélateur. Verser 40 cl de crème très froide dans chacune, monter en chantilly et parfumer au sucre vanillé. Égoutter les cerises et les sécher sur du papier absorbant.",
+      "Montage : couvrir le premier disque d'une couche épaisse de chantilly, y enfoncer la moitié des cerises. Poser le deuxième disque, puis chantilly et cerises. Couvrir du dernier disque.",
+      "Étaler le reste de chantilly sur tout le gâteau. Mettre 30 min au réfrigérateur.",
+      "Décor : faire fondre le chocolat au bain-marie, l'étaler à la spatule sur une plaque de marbre et mettre 15 min au frais. Faire de fins copeaux avec la lame d'un couteau (ou râper le chocolat au couteau économe).",
+      "Répartir les copeaux sur le gâteau, en s'aidant d'une spatule pour les côtés. Garder au moins 2 à 3 h au frais avant de déguster."
+    ]
+  },
+  {
+    "id": "escalopes-viennoises",
+    "title": "Escalopes viennoises",
+    "category": "plat",
+    "carnet": true,
+    "portions": {
+      "count": 4,
+      "unit": "escalopes"
+    },
+    "source": "Carnet",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 4,
+            "name": "escalope",
+            "plural": "escalopes"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 1,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "huile",
+            "note": "cuillerée non précisée"
+          },
+          {
+            "name": "pain",
+            "note": "la mie, rassis"
+          },
+          {
+            "name": "huile",
+            "note": "pour la friture"
+          }
+        ]
+      },
+      {
+        "name": "Garniture",
+        "items": [
+          {
+            "name": "beurre"
+          },
+          {
+            "name": "persil",
+            "note": "haché"
+          },
+          {
+            "name": "citron",
+            "plural": "citrons"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Émietter bien finement la mie de pain rassis et la mettre dans une assiette.",
+      "Casser l'œuf dans une deuxième assiette, y ajouter une cuillerée d'huile et le battre comme pour une omelette.",
+      "Mettre la farine dans la troisième assiette.",
+      "Prendre une escalope, la saler, la poivrer, puis la paner, c'est-à-dire la passer : d'abord dans la farine, puis dans l'œuf battu, puis dans la mie de pain.",
+      "La poser sur un plat ou sur une planche."
+    ],
+    "notes": [
+      "Le carnet n'indique pas le nombre d'escalopes : 4 est une estimation.",
+      "Le carnet ne donne pas la cuisson."
+    ]
+  },
+  {
+    "id": "lunes-a-la-vanille",
+    "title": "Lunes à la vanille",
+    "category": "dessert",
+    "portions": {
+      "count": 30,
+      "unit": "lunes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 30
+      },
+      {
+        "label": "Cuisson",
+        "min": 15
+      }
+    ],
+    "source": "Livre de cuisine",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "poudre d'amandes"
+          },
+          {
+            "qty": 300,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 65,
+            "unit": "g",
+            "name": "sucre",
+            "note": "semoule"
+          },
+          {
+            "qty": 20,
+            "unit": "g",
+            "name": "sucre vanillé"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel"
+          },
+          {
+            "qty": 195,
+            "unit": "g",
+            "name": "beurre",
+            "note": "à température ambiante"
+          },
+          {
+            "qty": 45,
+            "unit": "g",
+            "name": "sucre glace"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Tamiser la poudre d'amandes. La mélanger avec la farine, le sucre semoule, le sucre vanillé et le sel.",
+      "Ajouter le beurre mou et pétrir jusqu'à ce qu'il soit complètement absorbé.",
+      "Préchauffer le four à 150 °C (th. 5).",
+      "Étaler la pâte sur 5 mm d'épaisseur. Découper des lunes à l'emporte-pièce et les poser sur une plaque couverte de papier sulfurisé.",
+      "Cuire 15 min.",
+      "Saupoudrer de sucre glace dès la sortie du four."
+    ],
+    "notes": [
+      "Le livre n'indique pas le nombre de lunes : 30 est une estimation."
+    ]
+  },
+  {
+    "id": "tarte-au-chocolat-et-aux-framboises",
+    "title": "Tarte au chocolat et aux framboises",
+    "category": "dessert",
+    "portions": {
+      "count": 8,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Repos",
+        "min": 30
+      },
+      {
+        "label": "Cuisson",
+        "min": 30
+      },
+      {
+        "label": "Réfrigération",
+        "min": 120
+      }
+    ],
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "name": "Pâte sucrée",
+        "items": [
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "beurre",
+            "note": "mou"
+          },
+          {
+            "qty": 80,
+            "unit": "g",
+            "name": "sucre glace"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "poudre d'amandes"
+          },
+          {
+            "qty": 1,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel"
+          }
+        ]
+      },
+      {
+        "name": "Garniture",
+        "items": [
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "beurre demi-sel",
+            "note": "ramolli"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "sucre",
+            "note": "semoule"
+          },
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "poudre d'amandes"
+          },
+          {
+            "qty": 25,
+            "unit": "g",
+            "name": "farine"
+          }
+        ]
+      },
+      {
+        "name": "Ganache",
+        "items": [
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "chocolat noir"
+          },
+          {
+            "qty": 25,
+            "unit": "g",
+            "name": "beurre",
+            "note": "doux"
+          },
+          {
+            "qty": 20,
+            "unit": "cl",
+            "name": "crème fraîche liquide"
+          },
+          {
+            "qty": 1,
+            "unit": "gousse",
+            "name": "vanille"
+          },
+          {
+            "qty": 2,
+            "unit": "barquette",
+            "name": "framboises"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Pâte : dans un saladier, mélanger du bout des doigts la farine, le beurre, le sucre glace, le sel et la poudre d'amandes, jusqu'à obtenir un sable homogène.",
+      "Ajouter l'œuf et pétrir jusqu'à former une boule. Laisser reposer 30 min au réfrigérateur.",
+      "Étaler la pâte au rouleau et foncer un moule.",
+      "Garniture : battre les œufs et le sucre jusqu'à ce que le mélange blanchisse. Ajouter le beurre ramolli, puis la farine et la poudre d'amandes.",
+      "Verser sur le fond de tarte et cuire 30 min.",
+      "Ganache : concasser le chocolat dans un saladier. Fendre la gousse de vanille et la mettre dans une casserole avec la crème. Porter à ébullition.",
+      "Verser la crème sur le chocolat à travers un tamis. Mélanger pour faire fondre, puis ajouter le beurre en morceaux.",
+      "Mixer ou hacher quelques framboises et les ajouter à la ganache. Bien lisser.",
+      "Verser la ganache sur la tarte et poser les framboises dessus sans trop les enfoncer. Laisser 2 h au réfrigérateur."
+    ],
+    "notes": [
+      "Le document n'indique pas la température du four : 180 °C est une estimation."
+    ]
+  },
+  {
+    "id": "cookies-classiques-de-seb",
+    "title": "Cookies classiques de Seb",
+    "category": "dessert",
+    "portions": {
+      "count": 12,
+      "unit": "cookies"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 14
+      }
+    ],
+    "source": "Fiche de Seb",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 140,
+            "unit": "g",
+            "name": "beurre",
+            "note": "à température ambiante"
+          },
+          {
+            "qty": 180,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 1,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 240,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 0.5,
+            "unit": "c. à café",
+            "name": "bicarbonate de soude"
+          },
+          {
+            "qty": 0.75,
+            "unit": "c. à café",
+            "name": "levure chimique"
+          },
+          {
+            "qty": 0.5,
+            "unit": "c. à café",
+            "name": "sel"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "chocolat"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Préchauffer le four à 180 °C.",
+      "Dans un saladier, tamiser la farine, le bicarbonate, la levure et le sel.",
+      "Au robot, fouetter le beurre et le sucre jusqu'à ce que ce soit lisse et mousseux. Ajouter l'œuf et fouetter de nouveau.",
+      "Ajouter peu à peu les ingrédients secs, mélanger grossièrement, puis ajouter le chocolat et mélanger encore.",
+      "Former des boules et les espacer sur la grille du four couverte de papier sulfurisé ou d'un tapis de cuisson.",
+      "Enfourner à mi-hauteur 14 min, jusqu'à ce que les cookies soient bien dorés."
+    ],
+    "notes": [
+      "Des boules de 40 g cuisent 14 min, des boules de 20 g cuisent 9 min.",
+      "Sans lactose : remplacer le beurre par de l'huile de coco ou de la margarine.",
+      "On peut congeler les boules de pâte crues.",
+      "Version Noël : 200 g de raisins secs, 100 g de jus de pomme, 100 g d'eau et 10 g de cannelle. La fiche ne dit pas comment s'en servir.",
+      "La fiche indique « 200 de chocolat » sans unité : 200 g est une estimation."
+    ]
+  },
+  {
+    "id": "bruns-de-bale-brunsli",
+    "title": "Bruns de Bâle (Brunsli)",
+    "category": "dessert",
+    "tags": [
+      "Noël"
+    ],
+    "portions": {
+      "count": 500,
+      "unit": "g de pâte"
+    },
+    "times": [
+      {
+        "label": "Repos",
+        "min": 60
+      },
+      {
+        "label": "Cuisson",
+        "min": 3
+      }
+    ],
+    "source": "Fiche de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "sucre glace"
+          },
+          {
+            "qty": 40,
+            "unit": "g",
+            "name": "cacao"
+          },
+          {
+            "qty": 3,
+            "unit": "g",
+            "name": "cannelle"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "poudre d'amandes",
+            "note": "d'amandes entières"
+          },
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "blancs seulement, 70 g"
+          },
+          {
+            "name": "sucre",
+            "note": "semoule, pour étaler"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Dans un saladier, tamiser le sucre glace avec la cannelle et le cacao.",
+      "Ajouter les amandes en poudre et les blancs d'œufs. Malaxer jusqu'à obtenir une pâte homogène.",
+      "Envelopper la pâte dans du film alimentaire et la garder 1 h au froid.",
+      "Étaler la pâte sur environ 10 mm d'épaisseur, en saupoudrant de sucre semoule au lieu de farine.",
+      "Découper des étoiles à l'emporte-pièce et les poser sur une plaque couverte de papier sulfurisé.",
+      "Cuire 3 à 5 min dans le four préchauffé à 230 °C."
+    ]
+  },
+  {
+    "id": "cocktail-sans-alcool",
+    "title": "Cocktail sans alcool",
+    "category": "boisson",
+    "tags": [
+      "Saint-Valentin"
+    ],
+    "portions": {
+      "count": 2,
+      "unit": "verres"
+    },
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 5,
+            "unit": "cl",
+            "name": "sirop de fraise",
+            "note": "ou de grenadine"
+          },
+          {
+            "qtyText": "quelques gouttes",
+            "name": "colorant rouge naturel",
+            "optional": true
+          },
+          {
+            "qty": 10,
+            "unit": "cl",
+            "name": "jus de citron",
+            "note": "jaune ou vert"
+          },
+          {
+            "qty": 30,
+            "unit": "cl",
+            "name": "limonade"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "miel"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "gingembre",
+            "note": "râpé",
+            "optional": true
+          },
+          {
+            "name": "glaçons"
+          },
+          {
+            "qtyText": "quelques feuilles",
+            "name": "menthe",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Mettre tous les ingrédients dans un shaker rempli de glaçons et bien secouer.",
+      "Servir dans les verres, avec une feuille de menthe si on veut. Boire très frais."
+    ]
+  },
+  {
+    "id": "cuilleres-de-saint-jacques-a-la-mangue",
+    "title": "Cuillères de Saint-Jacques à la mangue",
+    "category": "entree",
+    "tags": [
+      "Saint-Valentin"
+    ],
+    "portions": {
+      "count": 2,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Durée",
+        "min": 15
+      }
+    ],
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "noix de Saint-Jacques",
+            "note": "sans corail"
+          },
+          {
+            "qty": 0.5,
+            "name": "mangue",
+            "plural": "mangues",
+            "note": "belle"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "huile d'olive"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "coriandre",
+            "note": "ciselée"
+          },
+          {
+            "qty": 0.2,
+            "name": "oignon rouge",
+            "plural": "oignons rouges"
+          },
+          {
+            "qtyText": "quelques gouttes",
+            "name": "sauce pimentée"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Peler la mangue et couper la chair en petits dés. Peler et émincer finement l'oignon.",
+      "Mélanger la mangue, l'oignon, la sauce pimentée et la coriandre.",
+      "Dans une poêle antiadhésive, poêler les Saint-Jacques dans l'huile, 1 min de chaque côté.",
+      "Les répartir dans des cuillères apéritives, les couvrir de salade de mangue et servir aussitôt."
+    ]
+  },
+  {
+    "id": "beignets-de-mozzarella",
+    "title": "Beignets de mozzarella",
+    "category": "entree",
+    "tags": [
+      "Saint-Valentin"
+    ],
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "mozzarella"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 90,
+            "unit": "g",
+            "name": "chapelure"
+          },
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 3,
+            "unit": "pincée",
+            "name": "sel",
+            "note": "fin"
+          },
+          {
+            "qty": 3,
+            "unit": "pincée",
+            "name": "poivre noir"
+          },
+          {
+            "qty": 0.5,
+            "unit": "l",
+            "name": "huile de friture"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Égoutter la mozzarella et la couper en bâtonnets.",
+      "Faire chauffer l'huile de friture à 180 °C.",
+      "Battre les œufs dans un bol avec le sel et le poivre.",
+      "Passer les bâtonnets dans la farine, puis dans l'œuf, puis dans la chapelure, en couvrant bien toute la surface.",
+      "Les frire 1 min 30, puis les égoutter sur du papier absorbant. Servir aussitôt."
+    ]
+  },
+  {
+    "id": "hash-browns-rostis-a-l-americaine",
+    "title": "Hash browns (röstis à l'américaine)",
+    "category": "accompagnement",
+    "tags": [
+      "Saint-Valentin"
+    ],
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Durée",
+        "min": 25
+      }
+    ],
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 2,
+            "qtyMax": 3,
+            "name": "pomme de terre",
+            "plural": "pommes de terre"
+          },
+          {
+            "qty": 2,
+            "name": "échalote",
+            "plural": "échalotes"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "farine"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "paprika"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          },
+          {
+            "qty": 15,
+            "unit": "cl",
+            "name": "huile de tournesol"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Râper les pommes de terre crues. Émincer les échalotes.",
+      "Dans un saladier, mélanger tous les ingrédients sauf l'huile.",
+      "Chauffer l'huile dans une poêle. Former de petites galettes et les faire revenir 3 min de chaque côté.",
+      "Les égoutter sur du papier absorbant."
+    ],
+    "notes": [
+      "Le document les sert avec une salade, sans la détailler."
+    ]
+  },
+  {
+    "id": "magret-de-canard-au-miel-et-au-vinaigre-balsamique",
+    "title": "Magret de canard au miel et au vinaigre balsamique",
+    "category": "plat",
+    "tags": [
+      "Saint-Valentin"
+    ],
+    "portions": {
+      "count": 2,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Durée",
+        "min": 30
+      }
+    ],
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "name": "magret de canard",
+            "plural": "magrets de canard",
+            "note": "gros"
+          },
+          {
+            "qty": 3,
+            "name": "échalote",
+            "plural": "échalotes"
+          },
+          {
+            "qty": 5,
+            "qtyMax": 10,
+            "unit": "cl",
+            "name": "vinaigre balsamique"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "miel"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Retirer le gras qui dépasse sur les côtés du magret, en gardant celui du dessus. Quadriller la peau au couteau jusqu'à la chair. Saler, poivrer.",
+      "Chauffer une grande poêle antiadhésive sans matière grasse. Quand elle est bien chaude, y poser le magret côté peau et le cuire 5 à 10 min en arrosant la chair du gras fondu.",
+      "Retirer le magret, jeter l'excès de graisse, puis le remettre côté chair 5 min environ.",
+      "Le réserver au chaud dans du papier aluminium.",
+      "Éplucher et hacher les échalotes. Les faire revenir 5 min dans la même poêle.",
+      "Déglacer au vinaigre balsamique en grattant les sucs avec une spatule en bois. Ajouter le miel et laisser bouillir 1 min.",
+      "Couper le magret en tranches et le napper de sauce."
+    ]
+  },
+  {
+    "id": "carottes-fanes-glacees-au-miel",
+    "title": "Carottes fanes glacées au miel",
+    "category": "accompagnement",
+    "tags": [
+      "Saint-Valentin"
+    ],
+    "portions": {
+      "count": 2,
+      "unit": "personnes"
+    },
+    "portionsNote": "2 à 3 personnes",
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "unit": "botte",
+            "name": "carottes fanes",
+            "note": "10 à 12 carottes"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à soupe",
+            "name": "miel",
+            "note": "liquide, 2 si on aime le sucré"
+          },
+          {
+            "qty": 250,
+            "unit": "ml",
+            "name": "bouillon de légumes",
+            "note": "ou de volaille"
+          },
+          {
+            "qty": 30,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Couper les fanes en gardant quelques centimètres. Peler et laver les carottes.",
+      "Couper en deux dans la longueur les plus grosses, pour qu'elles aient toutes la même taille et cuisent pareil.",
+      "Les mettre dans une grande poêle avec le bouillon. Porter à ébullition, puis baisser le feu et cuire 15 min à couvert.",
+      "Retirer le couvercle et monter le feu pour faire réduire. Surveiller : elles doivent être fondantes, pas en purée.",
+      "Quand presque tout le liquide s'est évaporé (pas tout), ajouter le miel et le beurre.",
+      "Servir dans un plat, nappées du glaçage."
+    ]
+  },
+  {
+    "id": "fondants-au-chocolat-au-piment-d-espelette",
+    "title": "Fondants au chocolat au piment d'Espelette",
+    "category": "dessert",
+    "tags": [
+      "Saint-Valentin"
+    ],
+    "portions": {
+      "count": 3,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Durée",
+        "min": 20
+      },
+      {
+        "label": "Cuisson",
+        "min": 6
+      }
+    ],
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 90,
+            "unit": "g",
+            "name": "chocolat noir"
+          },
+          {
+            "qty": 85,
+            "unit": "g",
+            "name": "beurre",
+            "note": "+ un peu pour les cercles"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 110,
+            "unit": "g",
+            "name": "sucre",
+            "note": "en poudre"
+          },
+          {
+            "qty": 35,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 3,
+            "unit": "pincée",
+            "name": "piment d'Espelette"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Concasser le chocolat dans un saladier, ajouter le beurre et faire fondre au micro-ondes ou au bain-marie.",
+      "Fouetter les œufs et le sucre jusqu'à ce que ce soit mousseux. Ajouter la farine et le piment, puis le chocolat fondu.",
+      "Préchauffer le four à 200 °C. Verser la pâte dans des cercles en inox légèrement beurrés.",
+      "Cuire 6 min.",
+      "Poser les fondants dans les assiettes et retirer les cercles délicatement. Servir tiède."
+    ]
+  },
+  {
+    "id": "mousse-au-citron",
+    "title": "Mousse au citron",
+    "category": "dessert",
+    "tags": [
+      "Saint-Valentin"
+    ],
+    "portions": {
+      "count": 2,
+      "unit": "personnes"
+    },
+    "portionsNote": "2 à 4 personnes",
+    "times": [
+      {
+        "label": "Réfrigération",
+        "min": 120
+      }
+    ],
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "mascarpone"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 2,
+            "name": "citron",
+            "plural": "citrons",
+            "note": "jaunes, le jus"
+          },
+          {
+            "qty": 1,
+            "name": "citron vert",
+            "plural": "citrons verts",
+            "note": "le zeste"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "sucre",
+            "note": "en poudre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Séparer les blancs des jaunes. Mélanger les jaunes et le sucre jusqu'à ce que ce soit homogène.",
+      "Ajouter le jus des citrons jaunes, le zeste du citron vert et le mascarpone. Mélanger de nouveau.",
+      "Battre les blancs en neige et les incorporer doucement.",
+      "Répartir dans des verrines et mettre au frais."
+    ],
+    "notes": [
+      "Laisser au moins 2 h au réfrigérateur ; 3 à 4 h, c'est mieux."
+    ]
+  },
+  {
+    "id": "roux-de-curry-japonais-maison",
+    "title": "Roux de curry japonais maison",
+    "category": "base",
+    "portions": {
+      "count": 3,
+      "unit": "currys"
+    },
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "curcuma"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "paprika"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "coriandre en poudre"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "noix de muscade",
+            "note": "en poudre"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "cannelle",
+            "note": "en poudre"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "clous de girofle",
+            "note": "en poudre"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "poivre noir",
+            "note": "moulu"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "piment de Cayenne"
+          },
+          {
+            "qty": 50,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 100,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 25,
+            "unit": "g",
+            "name": "bouillon de bœuf"
+          },
+          {
+            "qty": 1.5,
+            "unit": "c. à soupe",
+            "name": "miel",
+            "note": "d'acacia"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Torréfier les épices quelques minutes dans une poêle sèche.",
+      "Faire fondre le beurre, ajouter la farine et les épices.",
+      "Ajouter le bouillon et le miel, et bien dessécher la pâte."
+    ],
+    "notes": [
+      "La fiche dit « pour la préparation de 3 curry rice » sans préciser s'il s'agit de 3 plats ou de 3 portions."
+    ]
+  },
+  {
+    "id": "riz-au-curry-a-la-japonaise",
+    "title": "Riz au curry à la japonaise",
+    "category": "plat",
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Cuisson",
+        "min": 35
+      }
+    ],
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 4,
+            "name": "blanc de poulet",
+            "plural": "blancs de poulet"
+          },
+          {
+            "qty": 4,
+            "name": "carotte",
+            "plural": "carottes"
+          },
+          {
+            "qty": 4,
+            "name": "pomme de terre",
+            "plural": "pommes de terre"
+          },
+          {
+            "qty": 2,
+            "name": "oignon",
+            "plural": "oignons"
+          },
+          {
+            "qty": 750,
+            "unit": "ml",
+            "name": "eau"
+          },
+          {
+            "qty": 1,
+            "unit": "barquette",
+            "name": "roux de curry japonais",
+            "note": "du commerce, ou le roux maison",
+            "recipe": "roux-de-curry-japonais-maison"
+          },
+          {
+            "name": "huile de colza",
+            "note": "elle n'a pas de goût"
+          },
+          {
+            "name": "riz japonais",
+            "note": "ou riz rond, pour servir"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Éplucher et émincer les oignons. Couper le poulet en petits cubes ou en lamelles.",
+      "Éplucher, laver et couper en cubes les carottes et les pommes de terre.",
+      "Dans un faitout huilé, faire revenir les oignons et le poulet jusqu'à ce que les oignons brunissent.",
+      "Ajouter les carottes et les pommes de terre, puis l'eau. Porter à ébullition.",
+      "Laisser mijoter 25 min à feu doux.",
+      "Ajouter le roux de curry et mélanger pour qu'il se dissolve. Laisser mijoter encore 5 à 10 min.",
+      "Servir avec du riz japonais ou un riz rond, qui absorbe la sauce (éviter le basmati et le riz long)."
+    ],
+    "notes": [
+      "La fiche n'indique pas le nombre de personnes : 4 est une estimation, d'après les 4 blancs de poulet."
+    ]
+  },
+  {
+    "id": "riz-a-sushi",
+    "title": "Riz à sushi",
+    "category": "base",
+    "portions": {
+      "count": 4,
+      "unit": "bols"
+    },
+    "times": [
+      {
+        "label": "Repos",
+        "min": 30
+      },
+      {
+        "label": "Cuisson",
+        "min": 15
+      },
+      {
+        "label": "Repos",
+        "min": 10
+      }
+    ],
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 300,
+            "unit": "g",
+            "name": "riz",
+            "note": "cru"
+          },
+          {
+            "qty": 370,
+            "unit": "ml",
+            "name": "eau",
+            "note": "non salée"
+          },
+          {
+            "qty": 50,
+            "unit": "ml",
+            "name": "vinaigre de riz"
+          },
+          {
+            "qty": 0.5,
+            "unit": "c. à soupe",
+            "name": "sucre"
+          },
+          {
+            "qty": 0.5,
+            "unit": "c. à café",
+            "name": "sel"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Laver le riz 3 fois, puis le laisser reposer 30 min.",
+      "Le mettre dans une casserole avec l'eau. Couvrir et porter à ébullition.",
+      "Cuire 15 min sur feu moyen, puis retirer du feu et laisser reposer 10 min à couvert.",
+      "Faire chauffer doucement le vinaigre, le sucre et le sel, sans laisser brûler.",
+      "Mélanger le vinaigre au riz sans casser les grains."
+    ]
+  },
+  {
+    "id": "onigiri-thon-mayonnaise",
+    "title": "Onigiri thon-mayonnaise",
+    "category": "plat",
+    "portions": {
+      "count": 8,
+      "unit": "onigiri"
+    },
+    "portionsNote": "8 à 10 onigiri",
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 400,
+            "unit": "g",
+            "name": "riz à sushi",
+            "note": "cuit",
+            "recipe": "riz-a-sushi"
+          },
+          {
+            "qty": 1,
+            "unit": "boîte",
+            "name": "thon",
+            "note": "nature"
+          },
+          {
+            "name": "mayonnaise"
+          },
+          {
+            "name": "ciboulette",
+            "note": "ou cébettes"
+          },
+          {
+            "name": "algue nori"
+          },
+          {
+            "name": "graines de sésame"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Émietter le thon et le mélanger avec la mayonnaise. Ajouter la ciboulette, saler, poivrer.",
+      "Former avec le riz un triangle pas trop épais.",
+      "Poser du mélange thon-mayonnaise sur une face, puis couvrir d'un deuxième triangle de riz.",
+      "Lisser le triangle. Recommencer avec le reste."
+    ],
+    "notes": [
+      "La fiche liste l'algue nori et les graines de sésame sans dire quand s'en servir."
+    ]
+  },
+  {
+    "id": "mousse-au-chocolat-pimentee",
+    "title": "Mousse au chocolat pimentée",
+    "category": "dessert",
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Réfrigération",
+        "min": 120
+      }
+    ],
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 8,
+            "unit": "cl",
+            "name": "lait",
+            "note": "demi-écrémé"
+          },
+          {
+            "qty": 175,
+            "unit": "g",
+            "name": "chocolat noir",
+            "note": "70 % de cacao minimum"
+          },
+          {
+            "qty": 20,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 4,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "1 jaune et 4 blancs"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "piment d'Espelette"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Hacher finement le chocolat dans un saladier.",
+      "Faire bouillir le lait et le verser sur le chocolat. Mélanger à la maryse jusqu'à ce que le chocolat soit fondu et brillant.",
+      "Ajouter le jaune et le piment, mélanger jusqu'à ce que ce soit homogène.",
+      "Monter les blancs en neige au batteur. Quand ils sont fermes, ajouter le sucre peu à peu en continuant de battre.",
+      "Incorporer un quart des blancs au chocolat, puis le reste doucement, sans les casser.",
+      "Mettre au moins 2 h au frais."
+    ],
+    "notes": [
+      "La fiche n'indique pas le nombre de personnes : 4 est une estimation."
+    ]
+  },
+  {
+    "id": "burger-guacamole-aux-steaks-de-haricots-rouges",
+    "title": "Burger guacamole aux steaks de haricots rouges",
+    "category": "plat",
+    "portions": {
+      "count": 4,
+      "unit": "burgers"
+    },
+    "source": "Document de la famille",
+    "sections": [
+      {
+        "name": "Steaks de haricots rouges",
+        "items": [
+          {
+            "qty": 500,
+            "unit": "g",
+            "name": "haricots rouges",
+            "note": "égouttés"
+          },
+          {
+            "qty": 1,
+            "name": "oignon rouge",
+            "plural": "oignons rouges"
+          },
+          {
+            "qty": 4,
+            "unit": "c. à café",
+            "name": "cumin"
+          },
+          {
+            "qty": 1,
+            "unit": "bouquet",
+            "name": "persil"
+          },
+          {
+            "qty": 2,
+            "unit": "c. à soupe",
+            "name": "huile d'olive"
+          },
+          {
+            "qty": 140,
+            "unit": "g",
+            "name": "chapelure"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      },
+      {
+        "name": "Assemblage",
+        "items": [
+          {
+            "qty": 4,
+            "name": "pain à burger",
+            "plural": "pains à burger"
+          },
+          {
+            "qty": 2,
+            "name": "avocat",
+            "plural": "avocats"
+          },
+          {
+            "qty": 2,
+            "name": "cébette",
+            "plural": "cébettes"
+          },
+          {
+            "qty": 2,
+            "name": "citron",
+            "plural": "citrons"
+          },
+          {
+            "qty": 1,
+            "name": "oignon rouge",
+            "plural": "oignons rouges"
+          },
+          {
+            "qty": 1,
+            "name": "yaourt de brebis",
+            "plural": "yaourts de brebis"
+          },
+          {
+            "qty": 1,
+            "unit": "c. à café",
+            "name": "cumin",
+            "note": "en poudre"
+          },
+          {
+            "qty": 4,
+            "name": "cœur de laitue",
+            "plural": "cœurs de laitue"
+          },
+          {
+            "name": "frites",
+            "note": "pour servir"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Émincer finement le premier oignon rouge et ciseler le persil.",
+      "Dans un bol, écraser à la fourchette les haricots avec l'oignon, le persil, le cumin, la chapelure, l'huile, du sel et du poivre. Laisser reposer 5 min.",
+      "Guacamole : écraser les avocats avec la cébette ciselée, un peu de zeste de citron, 1 cuillerée à soupe de jus de citron, du sel et du poivre.",
+      "Sauce : mélanger le yaourt, le cumin, 1 cuillerée à soupe de jus de citron, du sel et du poivre. Couper le second oignon rouge en très fines lamelles.",
+      "Former les steaks et les poêler 2 à 3 min de chaque côté, juste dorés.",
+      "Chauffer les pains au four ou au grille-pain, très doucement.",
+      "Tartiner le pain de guacamole, ajouter un steak, un peu de sauce au yaourt et de l'oignon rouge.",
+      "Servir avec la salade de cœurs de laitue et des frites."
+    ]
+  },
+  {
+    "id": "lasagnes",
+    "title": "Lasagnes",
+    "category": "plat",
+    "portions": {
+      "count": 4,
+      "unit": "personnes"
+    },
+    "source": "D'après Cyril Lignac",
+    "sections": [
+      {
+        "name": "Sauce à la viande",
+        "items": [
+          {
+            "qty": 600,
+            "unit": "g",
+            "name": "bœuf haché"
+          },
+          {
+            "qty": 1,
+            "unit": "gousse",
+            "name": "ail",
+            "note": "écrasée"
+          },
+          {
+            "qty": 1,
+            "name": "oignon",
+            "plural": "oignons"
+          },
+          {
+            "qty": 1,
+            "name": "carotte",
+            "plural": "carottes"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "champignons de Paris"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "thym frais"
+          },
+          {
+            "qtyText": "un peu",
+            "name": "basilic"
+          },
+          {
+            "qty": 25,
+            "unit": "cl",
+            "name": "vin rouge"
+          },
+          {
+            "qty": 500,
+            "qtyMax": 600,
+            "unit": "g",
+            "name": "coulis de tomates",
+            "note": "ou concassé de tomates"
+          },
+          {
+            "qtyText": "un trait",
+            "name": "huile d'olive"
+          },
+          {
+            "name": "sel"
+          },
+          {
+            "name": "poivre"
+          }
+        ]
+      },
+      {
+        "name": "Béchamel",
+        "items": [
+          {
+            "qty": 40,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 40,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 50,
+            "unit": "cl",
+            "name": "lait",
+            "note": "entier"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "parmesan",
+            "note": "râpé"
+          }
+        ]
+      },
+      {
+        "name": "Montage",
+        "items": [
+          {
+            "qty": 12,
+            "unit": "feuille",
+            "name": "lasagnes",
+            "note": "précuites"
+          },
+          {
+            "qtyText": "un morceau",
+            "name": "parmesan",
+            "note": "à râper"
+          },
+          {
+            "name": "gros sel"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Ciseler l'oignon, couper la carotte en rondelles, émincer les champignons.",
+      "Dans une casserole avec un trait d'huile d'olive, faire bien sauter la viande. Saler, poivrer.",
+      "Ajouter l'oignon, la carotte, les champignons, l'ail et le basilic. Cuire 5 à 6 min sans trop caraméliser.",
+      "Déglacer au vin rouge, ajouter le thym et la sauce tomate. Laisser cuire le plus longtemps possible à feu très doux.",
+      "Béchamel : faire fondre le beurre, ajouter la farine et cuire 10 à 12 min en remuant, sans coloration. Verser le lait, ajouter le parmesan râpé, mélanger et réserver.",
+      "Dans le plat, alterner viande, béchamel et pâte, deux fois. Finir par la béchamel et du parmesan râpé.",
+      "Cuire 20 min au four, jusqu'à ce que le dessus grille légèrement."
+    ],
+    "notes": [
+      "Le basilic est utilisé dans les étapes mais absent de la liste des ingrédients.",
+      "Le gros sel est dans la liste des ingrédients mais les étapes ne s'en servent pas.",
+      "La température du four n'est pas indiquée : 180 °C est une estimation."
+    ]
+  },
+  {
+    "id": "tiramisu",
+    "title": "Tiramisu",
+    "category": "dessert",
+    "portions": {
+      "count": 8,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Réfrigération",
+        "min": 240
+      }
+    ],
+    "source": "D'après Simone Zanoni",
+    "sections": [
+      {
+        "name": "Biscuit à la cuillère",
+        "items": [
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "farine",
+            "note": "T55"
+          },
+          {
+            "qty": 125,
+            "unit": "g",
+            "name": "fécule de pomme de terre"
+          },
+          {
+            "qty": 12,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "blancs seulement, 350 g"
+          },
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "sucre",
+            "note": "semoule"
+          },
+          {
+            "qty": 200,
+            "unit": "g",
+            "name": "jaunes d'œufs",
+            "note": "10 jaunes, pris sur les œufs ci-dessus",
+            "made": true
+          }
+        ]
+      },
+      {
+        "name": "Mousse de mascarpone",
+        "items": [
+          {
+            "qty": 300,
+            "unit": "g",
+            "name": "crème liquide"
+          },
+          {
+            "qty": 300,
+            "unit": "g",
+            "name": "mascarpone"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "qty": 45,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 2,
+            "unit": "cl",
+            "name": "liqueur d'amaretto",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "Imbibage",
+        "items": [
+          {
+            "qty": 0.5,
+            "unit": "l",
+            "name": "café",
+            "note": "expresso"
+          },
+          {
+            "qty": 2,
+            "unit": "cl",
+            "name": "liqueur de café"
+          },
+          {
+            "qty": 1,
+            "unit": "cl",
+            "name": "extrait de café"
+          },
+          {
+            "qty": 1.5,
+            "unit": "cl",
+            "name": "liqueur d'amaretto"
+          }
+        ]
+      },
+      {
+        "name": "Finition",
+        "items": [
+          {
+            "name": "cacao",
+            "note": "en poudre, non sucré"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Biscuit : préchauffer le four à 180 °C. Tamiser la farine et la fécule.",
+      "Fouetter les jaunes et le sucre jusqu'à ce qu'ils blanchissent.",
+      "Monter les blancs en neige très ferme, les incorporer délicatement aux jaunes, puis ajouter la farine et la fécule.",
+      "Étaler la pâte en couche régulière sur une ou deux plaques couvertes de papier cuisson. Cuire 15 à 20 min. Laisser refroidir avant de décoller.",
+      "Mousse : mixer tous ses ingrédients, puis les monter au batteur en mousse ferme. Réserver au froid.",
+      "Imbibage : laisser tiédir les expressos et y mélanger les liqueurs et l'extrait de café. Verser dans un grand plat.",
+      "Tailler le biscuit aux dimensions du plat de service (3 ou 4 morceaux).",
+      "Dans le plat de service, étaler une couche de mousse, puis une couche de biscuit trempé dans le café. Alterner ainsi et finir par la mousse.",
+      "Lisser, saupoudrer généreusement de cacao et garder au froid au moins 4 h."
+    ],
+    "notes": [
+      "Les ingrédients de la mousse doivent être bien froids.",
+      "Le biscuit peut se faire la veille."
+    ]
   }
 ]

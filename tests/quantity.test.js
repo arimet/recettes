@@ -27,6 +27,7 @@ test('formatQty', () => {
   assert.equal(formatQty(0.5, 'c. à café'), '½ c. à café')
   assert.equal(formatQty(1.5, 'c. à soupe'), '1 ½ c. à soupe')
   assert.equal(formatQty(2, 'pincée'), '2 pincées')
+  assert.equal(formatQty(2, 'tasse'), '2 tasses')
   assert.equal(formatQty(0.3333, 'verre'), '⅓ verre')
   assert.equal(formatQty(6, null), '6')
   assert.equal(formatQty(0.5, null), '½')
