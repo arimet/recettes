@@ -1,21 +1,20 @@
 @page { margin: 15mm; }
 body { background: #fff; color: #000; padding: 0 !important; font-size: 11pt; line-height: 1.4; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-#nav, #timers, #bar, .no-print, .back, .r-actions, .awake, .portions .pm, .r-plank, .add, .search, .shelves-nav, .ing input, .link, .term .def { display: none !important; }
+#nav, #timers, #bar, .no-print, .back, .r-tools, .awake, .portions button, #sel, .r-plank, .add, .search, .shelves-nav, .ing input, .link, .term .def { display: none !important; }
 .wrap { max-width: none; padding: 0; }
-.r-wrap { display: block !important; }
-.r-side { position: static !important; max-height: none !important; overflow: visible !important; padding: 0; }
-.r-main, .r-top { padding: 0 !important; }
-.r-dish { width: 34mm !important; margin: 0 !important; }
-.r-dish .stamp { width: 12mm; height: 12mm; font-size: 6pt; }
-.r-label, .sheet, .print-view .toc { box-shadow: none; padding: 0; margin: 4mm 0 0; border-radius: 0; background: none; text-align: left; }
-.r-label::before { display: none; }
-.r-label h1, .print-recipe h1 { font-size: 24pt; margin: 0 0 1mm; }
-.r-meta { justify-content: flex-start; font-size: 10pt; }
-.portions { background: none; color: #000; padding: 0; margin: 2mm 0 0; }
-.portions b { font-size: 12pt; }
+.r-head { grid-template-columns: 30mm 1fr; grid-template-areas: "dish title"; padding: 0; }
+.r-dish { margin: 0; }
+.r-dish .stamp { width: 10mm; height: 10mm; font-size: 5pt; }
+.r-body { display: block !important; }
+.sheet, .print-view .toc { box-shadow: none; padding: 0; margin: 4mm 0 0; border-radius: 0; background: none; max-width: none !important; }
+.r-title h1, .print-recipe h1 { font-size: 24pt; margin: 0 0 1mm; }
+.r-meta, .r-times { font-size: 10pt; }
+.portions { background: none; color: #000; padding: 0; }
+.portions b { font-size: 12pt; padding: 0; }
+#ings { columns: 2 !important; column-gap: 8mm; }
 .hint { font-size: 9pt; margin: 1mm 0; }
-.sheet h2 { font-size: 15pt; margin: 0 0 1mm; }
-.ing { columns: 2; column-gap: 8mm; }
+.sheet h2, .sheet .sheet-head h2 { font-size: 15pt; margin: 0 0 1mm; }
+.print-recipe .ing { columns: 2; column-gap: 8mm; }
 .ing li { break-inside: avoid; border: 0; }
 .ing label, .ing li:not(:has(label)) { padding: .8mm 0; min-height: 0; }
 .ing li:has(input:checked) .q, .ing li:has(input:checked) .n { color: inherit; text-decoration: none; }

@@ -78,36 +78,41 @@ export function renderRecipe(root, ctx, route) {
   document.title = `${recipe.title} · Recettes`
   const notes = recipeParts(recipe, portions, { interactive: false }).notes
 
+  const total = (recipe.times ?? []).reduce((sum, t) => sum + t.min, 0)
+  const times = (recipe.times ?? []).length > 1
+    ? recipe.times.map(t => `<span>${esc(t.label)} <b>${formatDuration(t.min)}</b></span>`).join('') : ''
+
   root.innerHTML = `<div class="r" style="--c:var(--${recipe.category})">
-    <div class="wrap r-wrap">
-      <div class="r-side">
-        <div class="r-top">
-          <a class="back" href="#/">${ICONS.back}Recettes</a>
-          <div class="r-dish">${dish(id)}${recipe.carnet ? '<span class="stamp" aria-label="Recette du carnet">Carnet</span>' : ''}</div>
-          <div class="r-plank"></div>
+    <div class="wrap">
+      <header class="r-head">
+        <a class="back" href="#/">${ICONS.back}Recettes</a>
+        <div class="r-tools">
+          <button class="btn icon-only" data-print aria-label="Imprimer ou enregistrer en PDF">${ICONS.print}</button>
+          ${canShare ? `<button class="btn icon-only" data-share aria-label="Partager">${ICONS.share}</button>` : ''}
         </div>
-        <div class="r-label">
+        <div class="r-dish">${dish(id)}${recipe.carnet ? '<span class="stamp" aria-label="Recette du carnet">Carnet</span>' : ''}</div>
+        <div class="r-title">
           <h1>${esc(recipe.title)}</h1>
-          <p class="r-meta">${[esc(category), ...(recipe.times ?? []).map(t => `${esc(t.label)} <b>${formatDuration(t.min)}</b>`)].map(x => `<span>${x}</span>`).join('')}</p>
-          <div class="r-actions">
-            <button class="btn primary" id="sel"></button>
-            <button class="btn icon-only" data-print aria-label="Imprimer ou enregistrer en PDF">${ICONS.print}</button>
-            ${canShare ? `<button class="btn icon-only" data-share aria-label="Partager">${ICONS.share}</button>` : ''}
-          </div>
-          <p class="awake" hidden>${ICONS.sun}L'écran reste allumé</p>
+          <p class="r-meta"><span>${esc(category)}</span>${total ? `<span>${ICONS.clock}${formatDuration(total)}</span>` : ''}<span class="awake" hidden>${ICONS.sun}écran allumé</span></p>
         </div>
-        ${recipe.portions ? `<div class="portions"><span>Pour <b id="pl" aria-live="polite"></b></span><span class="pm">
-          <button data-portion="-1" aria-label="Moins">${ICONS.minus}</button><button data-portion="1" aria-label="Plus">${ICONS.plus}</button></span></div>` : ''}
+      </header>
+      <div class="r-plank"></div>
+      <section class="sheet ings-sheet" aria-labelledby="h-ings">
+        <div class="sheet-head"><h2 id="h-ings">Ingrédients</h2>
+          ${recipe.portions ? `<div class="portions"><button data-portion="-1" aria-label="Moins">${ICONS.minus}</button><b id="pl" aria-live="polite"></b><button data-portion="1" aria-label="Plus">${ICONS.plus}</button></div>` : ''}
+        </div>
         ${recipe.portionsNote ? `<p class="hint">La recette indique ${esc(recipe.portionsNote)}.</p>` : ''}
         <p class="hint warn" id="warn" hidden>Étapes écrites pour ${recipe.portions ? esc(portionsLabel(recipe.portions.count, recipe.portions.unit)) : ''} : les nombres de pièces n'y sont pas recalculés.</p>
-        <section class="sheet"><h2>Ingrédients</h2><div id="ings"></div></section>
-      </div>
-      <div class="r-main">
+        <div id="ings"></div>
+        <button class="btn primary" id="sel"></button>
+      </section>
+      <div class="r-body${notes ? ' has-notes' : ''}">
         <section class="sheet">
           <div class="sheet-head"><h2>Préparation</h2><button class="link" data-reset>${ICONS.reset}Recommencer</button></div>
+          ${times ? `<p class="r-times">${times}</p>` : ''}
           <ol class="steps" id="steps"></ol>
         </section>
-        ${notes ? `<section class="sheet"><h2>Notes</h2>${notes}</section>` : ''}
+        ${notes ? `<aside class="sheet r-notes"><h2>Notes</h2>${notes}</aside>` : ''}
       </div>
     </div>
     <div id="bar"></div>
@@ -129,16 +134,17 @@ export function renderRecipe(root, ctx, route) {
   const drawSelect = () => {
     const on = store.isSelected(id)
     const sel = root.querySelector('#sel')
-    sel.innerHTML = on ? `${ICONS.check}Dans les courses` : `${ICONS.basket}Aux courses`
+    sel.innerHTML = on ? `${ICONS.check}Dans la liste de courses` : `${ICONS.basket}Ajouter aux courses`
     sel.setAttribute('aria-pressed', on)
   }
   const drawBar = () => {
     const n = recipe.steps.length
     const s = cooking.step
+    // A small pill at the bottom right, so the page stays readable.
     bar.innerHTML = `<div class="cookbar">${s == null
-      ? `<span>${n} étape${n > 1 ? 's' : ''}</span><button class="btn" data-next>Commencer${ICONS.down}</button>`
-      : `<span>Étape <b>${s + 1}</b> sur ${n}</span>${s < n - 1
-        ? `<button class="btn" data-next>Étape suivante${ICONS.down}</button>` : '<span class="btn done">Bon appétit !</span>'}`}</div>`
+      ? `<button class="btn" data-next>Commencer${ICONS.down}</button>`
+      : `<span class="step-n" aria-label="Étape ${s + 1} sur ${n}">${s + 1}/${n}</span>${s < n - 1
+        ? `<button class="btn" data-next>Suivante${ICONS.down}</button>` : '<span class="btn done">Bon appétit !</span>'}`}</div>`
   }
   const goTo = i => {
     cooking = { ...cooking, step: i }
