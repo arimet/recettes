@@ -39,3 +39,5 @@ async function start() {
   render()
 }
 start()
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {})
