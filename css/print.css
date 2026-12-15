@@ -1,0 +1,26 @@
+@page { margin: 15mm; }
+body { background: #fff; color: var(--ink); padding: 0; font-size: 11pt; line-height: 1.4; }
+.ico, .no-print, .bar, #bar, #timers, .actions, .awake, .portion .btns, .chips, .search, .ing input { display: none !important; }
+.wrap { max-width: none; padding: 0; }
+.hero { background: none; color: var(--ink); padding: 0; }
+.hero h1, .print-recipe h1 { color: var(--wine); font-size: 22pt; margin: 0 0 2mm; }
+.hero .cap { display: none; }
+.hero .tag { color: var(--wine); border-color: #d9b8ad; }
+.meta { font-size: 10pt; color: var(--muted); margin: 0 0 3mm; }
+.portion { background: none; padding: 0; margin: 2mm 0; }
+.sec { margin: 5mm 0 1mm; }
+.ing { columns: 2; column-gap: 8mm; }
+.ing li, .ing li:has(input:checked) { break-inside: avoid; opacity: 1; text-decoration: none; }
+.ing label, .ing li:not(:has(label)) { padding: 1.2mm 0; min-height: 0; }
+.ing .q { min-width: 18mm; }
+.step, .step.cur, .step.past { break-inside: avoid; margin: 0; padding: 1.5mm 0; opacity: 1; outline: none; box-shadow: none; background: none; }
+.timer-chip { background: none; color: inherit; padding: 0; font-weight: 400; font-size: inherit; min-height: 0; }
+.notes li { margin: 1mm 0; }
+.source { margin-top: 4mm; }
+.cover { height: 240mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 44pt; color: var(--wine); margin: 0; }
+.cover p { font-size: 14pt; }
+.toc h2 { font-size: 20pt; }
+.toc li { font-size: 13pt; margin: 2mm 0; }
+.print-recipe { break-before: page; }
+.print-recipe, .print-view .cover { border: 0; margin: 0; padding: 0; }

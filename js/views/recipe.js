@@ -17,7 +17,7 @@ function stepHtml(text, factor, interactive) {
     if (s.type === 'text') return esc(s.text)
     if (s.type === 'qty') return factor === 1 ? esc(s.text) : `<b class="qs">${formatAmount({ qty: s.qty, qtyMax: s.qtyMax ?? undefined, unit: s.unit }, factor)}</b>`
     return interactive
-      ? `<button class="timer-chip" data-timer="${s.minutes}" data-label="${esc(s.label)}" aria-label="Lancer un minuteur de ${esc(formatDuration(s.minutes))}">⏱ ${esc(s.label)}</button>`
+      ? `<button class="timer-chip" data-timer="${s.minutes}" data-label="${esc(s.label)}" aria-label="Lancer un minuteur de ${esc(formatDuration(s.minutes))}"><span class="ico">⏱ </span>${esc(s.label)}</button>`
       : esc(s.label)
   }).join('')
 }

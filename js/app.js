@@ -3,6 +3,7 @@ import { parseRoute } from './lib/route.js'
 import { renderHome } from './views/home.js'
 import { renderRecipe } from './views/recipe.js'
 import { renderShopping } from './views/shopping.js'
+import { renderPrint } from './views/print.js'
 import { initTimers } from './timers.js'
 
 const memoryStorage = { getItem: () => null, setItem() {}, removeItem() {} }
@@ -10,7 +11,7 @@ let storage
 try { storage = window.localStorage } catch { storage = memoryStorage }
 
 const root = document.getElementById('app')
-const views = { home: renderHome, recipe: renderRecipe, shopping: renderShopping }
+const views = { home: renderHome, recipe: renderRecipe, shopping: renderShopping, print: renderPrint }
 
 async function start() {
   let recipes, aisles
