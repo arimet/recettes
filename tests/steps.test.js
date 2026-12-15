@@ -1,0 +1,37 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { parseStep } from '../js/lib/steps.js'
+
+const kinds = s => parseStep(s).map(x => x.type).join(',')
+const joined = s => parseStep(s).map(x => x.text ?? x.label).join('')
+
+test('parseStep quantities', () => {
+  assert.deepEqual(parseStep('Ajouter 150 g de sucre.'), [
+    { type: 'text', text: 'Ajouter ' },
+    { type: 'qty', qty: 150, qtyMax: null, unit: 'g', text: '150 g' },
+    { type: 'text', text: ' de sucre.' }])
+  assert.deepEqual(parseStep('1/2 cuillerée à café de cannelle')[0],
+    { type: 'qty', qty: 0.5, qtyMax: null, unit: 'c. à café', text: '1/2 cuillerée à café' })
+  assert.equal(parseStep('verser 1/2 litre de lait')[1].unit, 'l')
+  assert.equal(parseStep('arroser de 5 cl de cognac')[1].qty, 5)
+  assert.equal(kinds("chauffer l'huile"), 'text')
+  assert.equal(kinds('four à 180 °C (th. 6)'), 'text')
+  assert.equal(kinds("environ 10 mm d'épaisseur"), 'text')
+})
+
+test('parseStep timers', () => {
+  assert.deepEqual(parseStep('Cuire 15 à 20 minutes.')[1], { type: 'timer', minutes: 15, label: '15 à 20 minutes' })
+  assert.deepEqual(parseStep('laisser mijoter 1 h 30')[1], { type: 'timer', minutes: 90, label: '1 h 30' })
+  assert.equal(parseStep('Cuire 2 h.')[1].minutes, 120)
+  assert.equal(parseStep('au bout de 2 mn environ')[1].minutes, 2)
+  assert.equal(parseStep('3 min de chaque côté')[0].minutes, 3)
+  assert.equal(kinds('Mettre 24 h au réfrigérateur'), 'text')
+})
+
+test('parseStep keeps the whole text', () => {
+  const s = 'Cuire 15 à 20 minutes avec 1,5 kg de pommes et 2 cuillerées à soupe de sucre.'
+  assert.equal(joined(s), s)
+  assert.equal(parseStep('1,5 kg')[0].qty, 1.5)
+  assert.deepEqual(parseStep('2 à 3 cuillerées à soupe')[0],
+    { type: 'qty', qty: 2, qtyMax: 3, unit: 'c. à soupe', text: '2 à 3 cuillerées à soupe' })
+})
