@@ -169,4 +169,37 @@ export default {
       layers(110, 96, 10, 62, true) + layers(120, 86, 50, 10, false) +
       `<path d="M 40 60 Q 60 48 84 50" stroke="#b07f58" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>`
   },
+
+  // Cocoa and cinnamon stars, the top dipped in crystal sugar, laid in rows on the baking sheet.
+  'biscuits-nostradamus': () => {
+    const STAR = star(18)
+    const sable = ([x, y, a], i) => piece(x, y, a, STAR,
+      `<path d="${STAR}" fill="#7a4127" stroke="#7a4127" stroke-width="5" stroke-linejoin="round"/><path d="${STAR}" fill="#93532f" transform="scale(.76)"/>` +
+      scatter(140 + i, 26, 10, 0, 0).map(([sx, sy, k]) => `<rect x="${f(sx - 1)}" y="${f(sy - 1)}" width="${f(1.5 + k)}" height="${f(1.5 + k)}" fill="${k < .6 ? '#fdf9ef' : '#e6d6bd'}" transform="rotate(${f(k * 90)} ${f(sx)} ${f(sy)})"/>`).join(''), { side: '#4a2616' })
+    const rows = [56, 100, 144].flatMap((y, r) => [54, 100, 146].map((x, c) => [x, y, ((r * 3 + c) * 23) % 40 - 20]))
+    return shadow(100, 102, 88, 76) + `<rect x="12" y="24" width="176" height="152" rx="12" fill="#7b8186"/><rect x="21" y="33" width="158" height="134" rx="7" fill="#62686d"/>` +
+      `<path d="M 30 41 H 120" stroke="#9aa0a5" stroke-width="3" stroke-linecap="round" opacity=".7"/>` + rows.map(sable).join('')
+  },
+
+  // Small croissants rolled in vanilla sugar, in a Christmas biscuit tin.
+  'vanille-hornchen': () => {
+    // Bent round a circle of radius 18, thick in the middle, thin at the tips.
+    const arc = Array.from({ length: 17 }, (_, i) => { const t = -1 + i / 8; return [(t * 82 - 90) * Math.PI / 180, 1.6 + 5.8 * Math.cos(t * Math.PI / 2)] })
+    const P = (a, r) => `${f(r * Math.cos(a))},${f(r * Math.sin(a) + 10)}`
+    const HORN = 'M' + arc.map(([a, w]) => P(a, 18 + w)).join('L') + 'L' + [...arc].reverse().map(([a, w]) => P(a, 18 - w)).join('L') + 'Z'
+    const horn = ([x, y, a, s], i) => {
+      const r = rng(170 + i)
+      const grains = Array.from({ length: 22 }, () => { const [g, w] = arc[1 + ((r() * 15) | 0)]; return P(g, 18 + (r() * 2 - 1) * w * .8).split(',') })
+        .map(([gx, gy]) => `<circle cx="${gx}" cy="${gy}" r="${f(.7 + r() * .9)}" fill="#fffdf7"/>`).join('')
+      return piece(x, y, a, HORN, `<path d="${HORN}" fill="#e0b16a" stroke="#e0b16a" stroke-width="3" stroke-linejoin="round"/>` +
+        `<path d="${HORN}" fill="#fbf4e3" opacity=".78" transform="translate(-.6 -.8) scale(.93)"/>` + grains, { s, side: '#b98445' })
+    }
+    const horns = [[74, 64, -18, 1.1], [128, 62, 22, 1.05], [54, 102, 160, 1.05], [102, 98, 8, 1.15], [148, 104, -160, 1.05], [76, 138, 190, 1.1], [126, 140, -8, 1.1]]
+    return shadow(100, 100, 90) + `<circle cx="100" cy="100" r="90" fill="#2d5a87"/>` +
+      ring(30, 84, (i, a) => { const [x, y] = at(100, 100, 84, a); return `<circle cx="${f(x)}" cy="${f(y)}" r="1.8" fill="#d8b453"/>` }) +
+      `<circle cx="100" cy="100" r="78" fill="#244b72"/><path d="${fluted(74, 2.4, 36)}" fill="#fdfaf3"/>` +
+      scatter(171, 40, 68).map(([x, y, k]) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(.6 + k)}" fill="#efe3c8"/>`).join('') +
+      `<path d="M 48 150 Q 84 168 128 158" stroke="#3a2214" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M 54 152 Q 86 165 122 157" stroke="#6a4630" stroke-width="1.4" fill="none" stroke-linecap="round"/>` +
+      horns.map(horn).join('')
+  },
 }

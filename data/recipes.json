@@ -4736,5 +4736,173 @@
       "Les ingrédients de la mousse doivent être bien froids.",
       "Le biscuit peut se faire la veille."
     ]
+  },
+  {
+    "id": "biscuits-nostradamus",
+    "title": "Biscuits Nostradamus",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 100,
+      "unit": "biscuits"
+    },
+    "times": [
+      {
+        "label": "Réfrigération",
+        "min": 720
+      },
+      {
+        "label": "Cuisson",
+        "min": 10
+      }
+    ],
+    "source": "Coupure de presse",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "sucre",
+            "note": "semoule"
+          },
+          {
+            "qty": 450,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 7,
+            "qtyMax": 8,
+            "unit": "g",
+            "name": "cacao",
+            "note": "en poudre"
+          },
+          {
+            "qty": 7,
+            "qtyMax": 8,
+            "unit": "g",
+            "name": "cannelle"
+          },
+          {
+            "qty": 2.5,
+            "unit": "g",
+            "name": "sel"
+          },
+          {
+            "qty": 5,
+            "unit": "g",
+            "name": "levure chimique"
+          },
+          {
+            "qty": 100,
+            "unit": "ml",
+            "name": "lait"
+          },
+          {
+            "name": "sucre cristallisé",
+            "note": "pour enrober"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire ramollir le beurre. Ajouter le sucre, puis sabler avec la farine, le cacao et la cannelle.",
+      "Ajouter le sel et la levure chimique. Lier rapidement avec le lait en malaxant sans pétrir.",
+      "Réfrigérer la pâte une nuit.",
+      "Le lendemain, abaisser la pâte à 3 mm entre deux feuilles de film étirable.",
+      "Découper à l'emporte-pièce en forme d'étoile. Poser la face dans du sucre cristallisé, puis poser le biscuit retourné sur la plaque.",
+      "Enfourner à 180 °C (thermostat 6) pendant 10 min environ."
+    ],
+    "notes": [
+      "Le carnet divise par deux les quantités de la coupure, prévue pour 200 petits fours, et met 100 ml de lait au lieu de 250 g. 100 biscuits est une estimation.",
+      "La nuit au frais et le film étirable sont une astuce écrite à la main dans le carnet."
+    ]
+  },
+  {
+    "id": "vanille-hornchen",
+    "title": "Vanille Hörnchen",
+    "category": "dessert",
+    "carnet": true,
+    "portions": {
+      "count": 50,
+      "unit": "croissants"
+    },
+    "times": [
+      {
+        "label": "Réfrigération",
+        "min": 60
+      },
+      {
+        "label": "Cuisson",
+        "min": 20
+      }
+    ],
+    "source": "Fiche manuscrite",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 120,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 60,
+            "unit": "g",
+            "name": "noisettes",
+            "note": "moulues"
+          },
+          {
+            "qty": 60,
+            "unit": "g",
+            "name": "amandes",
+            "note": "moulues"
+          },
+          {
+            "qty": 2,
+            "name": "œuf",
+            "plural": "œufs",
+            "note": "jaunes seulement"
+          },
+          {
+            "qty": 320,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 1,
+            "unit": "pincée",
+            "name": "sel"
+          },
+          {
+            "qty": 5,
+            "unit": "sachet",
+            "name": "sucre vanillé",
+            "note": "pour rouler les croissants"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Tamiser la farine. Ajouter le beurre en petits morceaux, puis le sucre, les jaunes d'œufs, les noisettes et les amandes, pour former une pâte homogène. Attention à ne pas pétrir trop longtemps.",
+      "Réfrigérer 1 heure.",
+      "Former avec la pâte de petits croissants et les disposer sur la plaque non beurrée.",
+      "Cuire 10 à 20 min (thermostat 5), jusqu'à ce qu'ils soient un peu dorés.",
+      "Rouler les croissants dans le sucre vanillé."
+    ],
+    "notes": [
+      "La fiche n'indique pas le nombre de croissants : 50 est une estimation."
+    ]
   }
 ]
