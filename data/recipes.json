@@ -4904,5 +4904,73 @@
     "notes": [
       "La fiche n'indique pas le nombre de croissants : 50 est une estimation."
     ]
+  },
+  {
+    "id": "brownies",
+    "title": "Brownies",
+    "category": "dessert",
+    "portions": {
+      "count": 6,
+      "unit": "personnes"
+    },
+    "times": [
+      {
+        "label": "Préparation",
+        "min": 10
+      },
+      {
+        "label": "Cuisson",
+        "min": 15
+      }
+    ],
+    "source": "Site de recettes",
+    "sections": [
+      {
+        "items": [
+          {
+            "qty": 250,
+            "unit": "g",
+            "name": "chocolat pâtissier"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "beurre"
+          },
+          {
+            "qty": 150,
+            "unit": "g",
+            "name": "sucre"
+          },
+          {
+            "qty": 60,
+            "unit": "g",
+            "name": "farine"
+          },
+          {
+            "qty": 1,
+            "unit": "sachet",
+            "name": "sucre vanillé"
+          },
+          {
+            "qty": 3,
+            "name": "œuf",
+            "plural": "œufs"
+          },
+          {
+            "name": "sel"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      "Faire fondre le chocolat en morceaux avec le beurre.",
+      "Pendant ce temps, battre les œufs avec le sucre jusqu'à ce que le mélange blanchisse.",
+      "Ajouter la farine, le sel et le sucre vanillé, puis le chocolat fondu.",
+      "Verser dans un moule et cuire 15 min à 180 °C (thermostat 6)."
+    ],
+    "notes": [
+      "Variante proposée par la recette : remplacer le beurre par 170 g de compote."
+    ]
   }
 ]

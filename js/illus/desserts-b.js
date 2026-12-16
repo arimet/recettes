@@ -202,4 +202,19 @@ export default {
       `<path d="M 48 150 Q 84 168 128 158" stroke="#3a2214" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M 54 152 Q 86 165 122 157" stroke="#6a4630" stroke-width="1.4" fill="none" stroke-linecap="round"/>` +
       horns.map(horn).join('')
   },
+
+  // Squares cut from the tin on baking paper, crackled on top; one is already gone, leaving crumbs.
+  brownies: () => {
+    const SQ = 'M -19 -19 H 19 V 19 H -19 Z'
+    const square = ([x, y, a], i) => {
+      const r = rng(180 + i)
+      const cracks = Array.from({ length: 5 }, () => { const x0 = -14 + r() * 28, y0 = -14 + r() * 28; return `M${f(x0)},${f(y0)} l${f(r() * 10 - 5)},${f(r() * 6 - 3)} l${f(r() * 8 - 4)},${f(r() * 8 - 4)}` }).join('')
+      return piece(x, y, a, SQ, `<path d="${SQ}" fill="#3b1d11" stroke="#3b1d11" stroke-width="3" stroke-linejoin="round"/><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#4e2a19"/>` +
+        `<path d="${cracks}" stroke="#734730" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M -13 -11 Q -6 -15 2 -13" stroke="#8a5a3c" stroke-width="2" fill="none" stroke-linecap="round"/>`, { side: '#24100a' })
+    }
+    const cut = [[56, 58, -2], [101, 57, 1], [146, 59, -3], [55, 102, 2], [100, 101, -1], [146, 104, 3], [57, 146, -1], [101, 145, 2]]
+    const crumbs = scatter(189, 9, 12, 146, 146).map(([x, y, k]) => `<rect x="${f(x)}" y="${f(y)}" width="${f(2 + k * 3)}" height="${f(2 + k * 2.4)}" rx="1" fill="#4e2a19" transform="rotate(${f(k * 90)} ${f(x)} ${f(y)})"/>`).join('')
+    return board() + `<g transform="rotate(-3 100 100)"><rect x="24" y="22" width="156" height="158" rx="2" fill="#2b1508" opacity=".1" transform="translate(4 5)"/><rect x="24" y="22" width="156" height="158" rx="2" fill="#f5efe2"/>` +
+      `<path d="M 24 60 Q 30 64 24 70 M 180 120 Q 174 126 180 132" stroke="#e2d8c4" stroke-width="2" fill="none"/></g>` + crumbs + cut.map(square).join('')
+  },
 }
